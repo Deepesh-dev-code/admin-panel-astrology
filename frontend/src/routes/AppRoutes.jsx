@@ -1,11 +1,22 @@
-function App() {
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import AdminLayout from "../layout/AdminLayout";
+import Dashboard from "../pages/Dashboard/Dashboard";
+import Users from "../pages/Users/Users";
+import UserProfile from "../pages/Users/UserProfile";
+
+function AppRoutes() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-100">
-      <h1 className="text-3xl font-bold text-amber-500">
-        Astrology Admin Panel
-      </h1>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<AdminLayout />}>
+          <Route index element={<Dashboard />} />
+          <Route path="users" element={<Users />} />
+          <Route path="users/:userId" element={<UserProfile />} />
+          <Route path="*" element={<Dashboard />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
-export default App;
+export default AppRoutes;

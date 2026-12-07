@@ -1,4 +1,4 @@
-
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap");
 @import "tailwindcss";
 
 * {
@@ -14,5 +14,20 @@ body,
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  background: #f8f6f2;
+  color: #282724;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
