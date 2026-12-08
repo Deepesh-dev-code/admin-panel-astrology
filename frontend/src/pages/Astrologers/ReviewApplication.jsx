@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Check, FileText, Play, X } from "lucide-react";
-import { useAstro } from "./AstrologersContext";
 import { Button, PageHeading, Panel, Pill } from "./components/ui";
-export default function ReviewApplication() {
+export default function ReviewApplication({ astrologers, updateAstrologer }) {
   const { astrologerId } = useParams();
-  const { astrologers, updateAstrologer } = useAstro();
   const a = astrologers.find((x) => x.id === astrologerId);
   const nav = useNavigate();
   const [note, setNote] = useState("");

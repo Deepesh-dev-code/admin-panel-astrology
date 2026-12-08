@@ -12,16 +12,13 @@ import {
   ImagePlus,
   Trash2,
   Radio,
-  Clock3,
   Copy,
   ExternalLink,
 } from "lucide-react";
-import { useTemples } from "./TemplesContext";
 import {
   Button,
   Field,
   Input,
-  PageHeading,
   Panel,
   Pill,
   Select,
@@ -96,9 +93,8 @@ function Toggle({ checked, onChange, label, description }) {
     </label>
   );
 }
-export default function AddTemple() {
+export default function AddTemple({ addTemple }) {
   const navigate = useNavigate();
-  const { addTemple } = useTemples();
   const [form, setForm] = useState({
     name: "",
     deity: "",
@@ -123,7 +119,6 @@ export default function AddTemple() {
   });
   const [photo, setPhoto] = useState("");
   const [doc, setDoc] = useState("");
-  const [customRitual, setCustomRitual] = useState("");
   const set = (k, v) => setForm((p) => ({ ...p, [k]: v }));
   const toggleRitual = (r) =>
     set(

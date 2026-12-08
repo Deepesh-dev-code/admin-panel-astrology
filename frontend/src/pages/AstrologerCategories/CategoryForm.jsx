@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Upload } from "lucide-react";
-import { useAstro } from "../Astrologers/AstrologersContext";
 import {
   Button,
   Field,
@@ -12,25 +11,31 @@ import {
   Textarea,
   Pill,
 } from "../Astrologers/components/ui";
-export default function CategoryForm() {
-  const { categoryId } = useParams();
-  const { categories, addCategory, updateCategory } = useAstro();
-  const existing = categories.find((c) => c.id === categoryId);
-  const nav = useNavigate();
-  const [form, setForm] = useState({
+function createCategoryForm(categoryCount) {
+  return {
     name: "",
     id: "",
     tagline: "",
     description: "",
     icon: "✦",
-    order: categories.length + 1,
+    order: categoryCount + 1,
     status: "Active",
     app: true,
     onboarding: true,
-  });
-  useEffect(() => {
-    if (existing) setForm({ ...existing });
-  }, [existing]);
+  };
+}
+
+export default function CategoryForm({
+  categoryId,
+  categories,
+  addCategory,
+  updateCategory,
+}) {
+  const existing = categories.find((c) => c.id === categoryId);
+  const nav = useNavigate();
+  const [form, setForm] = useState(() =>
+    existing ? { ...existing } : createCategoryForm(categories.length),
+  );
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
   const save = () => {
     if (!form.name.trim()) return;

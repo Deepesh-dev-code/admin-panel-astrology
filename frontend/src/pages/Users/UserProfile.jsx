@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -205,10 +205,7 @@ function UserProfile() {
   const [walletAmount, setWalletAmount] = useState("");
   const [walletHistory, setWalletHistory] = useState({});
 
-  const history = useMemo(
-    () => (profile ? getHistory(profile) : null),
-    [profile],
-  );
+  const history = profile ? getHistory(profile) : null;
 
   function updateProfile(updates) {
     if (!profile) return;

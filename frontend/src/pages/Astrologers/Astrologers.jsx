@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Activity, BadgeCheck, Filter, Plus, Star, Users } from "lucide-react";
-import { useAstro } from "./AstrologersContext";
 import {
   Button,
   PageHeading,
@@ -19,8 +18,7 @@ const tabs = [
   "Pending KYC",
 ];
 const fmt = (n) => new Intl.NumberFormat("en-IN").format(n || 0);
-export default function Astrologers() {
-  const { astrologers } = useAstro();
+export default function Astrologers({ astrologers }) {
   const nav = useNavigate();
   const [tab, setTab] = useState(tabs[0]);
   const [query, setQuery] = useState("");
@@ -32,56 +30,60 @@ export default function Astrologers() {
     footer = useRef(null),
     row = useRef(null),
     sizeRef = useRef(5);
-  const filtered = useMemo(
-    () =>
-      astrologers.filter((a) => {
-        const q = query.toLowerCase();
-        const match =
-          !q ||
-          `${a.name} ${a.id} ${a.expertise} ${a.languages.join(" ")}`
-            .toLowerCase()
-            .includes(q);
-        const t =
-          tab === tabs[0] ||
-          tab === "Categories" ||
-          (tab === "Boosted (70/30)"
-            ? a.boostActive
-            : tab === "Intro Audio"
-              ? a.intro != "Approved & Live"
-              : tab === "Discount Offers"
-                ? a.boost.includes("Promo")
-                : a.kyc !== "Verified");
-        return match && t;
-      }),
-    [astrologers, query, tab],
-  );
-  const measure = useCallback(() => {
-    if (
-      !panel.current ||
-      !toolbar.current ||
-      !thead.current ||
-      !footer.current ||
-      !row.current
-    )
-      return;
-    const top = panel.current.getBoundingClientRect().top;
-    const free =
-      window.innerHeight -
-      top -
-      toolbar.current.getBoundingClientRect().height -
-      thead.current.getBoundingClientRect().height -
-      footer.current.getBoundingClientRect().height -
-      30;
-    const rh = row.current.getBoundingClientRect().height;
-    if (!rh) return;
-    const next = Math.max(1, Math.floor(free / rh));
-    if (next !== sizeRef.current) {
-      sizeRef.current = next;
-      setPageSize(next);
-      setPage(1);
-    }
-  }, []);
+  const filtered = astrologers.filter((astrologer) => {
+    const normalizedQuery = query.toLowerCase();
+    const matchesSearch =
+      !normalizedQuery ||
+      `${astrologer.name} ${astrologer.id} ${astrologer.expertise} ${astrologer.languages.join(" ")}`
+        .toLowerCase()
+        .includes(normalizedQuery);
+    const matchesTab =
+      tab === tabs[0] ||
+      tab === "Categories" ||
+      (tab === "Boosted (70/30)"
+        ? astrologer.boostActive
+        : tab === "Intro Audio"
+          ? astrologer.intro !== "Approved & Live"
+          : tab === "Discount Offers"
+            ? astrologer.boost.includes("Promo")
+            : astrologer.kyc !== "Verified");
+    return matchesSearch && matchesTab;
+  });
+
   useEffect(() => {
+    const measure = () => {
+      if (
+        !panel.current ||
+        !toolbar.current ||
+        !thead.current ||
+        !footer.current ||
+        !row.current
+      ) {
+        return;
+      }
+
+      const panelTop = panel.current.getBoundingClientRect().top;
+      const availableHeight =
+        window.innerHeight -
+        panelTop -
+        toolbar.current.getBoundingClientRect().height -
+        thead.current.getBoundingClientRect().height -
+        footer.current.getBoundingClientRect().height -
+        30;
+      const rowHeight = row.current.getBoundingClientRect().height;
+      if (!rowHeight) return;
+
+      const nextPageSize = Math.max(
+        1,
+        Math.floor(availableHeight / rowHeight),
+      );
+      if (nextPageSize !== sizeRef.current) {
+        sizeRef.current = nextPageSize;
+        setPageSize(nextPageSize);
+        setPage(1);
+      }
+    };
+
     measure();
     const nodes = [
       panel.current,
@@ -97,7 +99,7 @@ export default function Astrologers() {
       ro.disconnect();
       window.removeEventListener("resize", measure);
     };
-  }, [measure, filtered.length]);
+  }, [filtered.length]);
   const total = Math.max(1, Math.ceil(filtered.length / pageSize)),
     safe = Math.min(page, total),
     shown = filtered.slice((safe - 1) * pageSize, safe * pageSize);

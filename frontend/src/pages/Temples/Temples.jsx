@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Landmark,
@@ -12,7 +12,6 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-import { useTemples } from "./TemplesContext";
 import { Button, PageHeading, Pill, Stat } from "../Astrologers/components/ui";
 
 const filters = [
@@ -22,10 +21,7 @@ const filters = [
   "Pending Verification",
 ];
 
-const money = (n) => new Intl.NumberFormat("en-IN").format(n || 0);
-
-export default function Temples() {
-  const { temples } = useTemples();
+export default function Temples({ temples }) {
   const navigate = useNavigate();
 
   const [filter, setFilter] = useState(filters[0]);
@@ -37,20 +33,18 @@ export default function Temples() {
   const rowRef = useRef(null);
 
   // Filter temples based on selected tab and search query
-  const filtered = useMemo(() => {
-    return temples.filter((t) => {
-      const q =
-        `${t.name} ${t.deity} ${t.trust} ${t.city} ${t.id}`.toLowerCase();
+  const filtered = temples.filter((temple) => {
+    const searchableFields =
+      `${temple.name} ${temple.deity} ${temple.trust} ${temple.city} ${temple.id}`.toLowerCase();
 
-      return (
-        q.includes(search.toLowerCase()) &&
-        (filter === filters[0] ||
-          (filter === filters[1] && t.status === "Active Partner") ||
-          (filter === filters[2] && /jyotirlinga/i.test(t.name)) ||
-          (filter === filters[3] && t.kyc !== "Verified"))
-      );
-    });
-  }, [temples, search, filter]);
+    return (
+      searchableFields.includes(search.toLowerCase()) &&
+      (filter === filters[0] ||
+        (filter === filters[1] && temple.status === "Active Partner") ||
+        (filter === filters[2] && /jyotirlinga/i.test(temple.name)) ||
+        (filter === filters[3] && temple.kyc !== "Verified"))
+    );
+  });
 
   // Dynamically calculate visible table rows
   useEffect(() => {

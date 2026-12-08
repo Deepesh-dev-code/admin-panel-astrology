@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   BadgeCheck,
@@ -9,7 +9,6 @@ import {
   Users,
   UsersRound,
 } from "lucide-react";
-import { usePandits } from "./PanditsContext";
 import { Button, PageHeading, Pill, Stat } from "../Astrologers/components/ui";
 
 const tabs = [
@@ -29,31 +28,26 @@ const statusTone = (status) =>
         : "neutral";
 const format = (value) => new Intl.NumberFormat("en-IN").format(value || 0);
 
-export default function Pandits() {
-  const { pandits } = usePandits();
+export default function Pandits({ pandits }) {
   const navigate = useNavigate();
   const [tab, setTab] = useState(tabs[0]);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
-  const filtered = useMemo(
-    () =>
-      pandits.filter((pandit) => {
-        const haystack =
-          `${pandit.name} ${pandit.id} ${pandit.city} ${pandit.specialties.join(" ")}`.toLowerCase();
-        const matchesSearch = haystack.includes(search.toLowerCase());
-        const matchesTab =
-          tab === tabs[0] ||
-          (tab === "Available"
-            ? pandit.availability && pandit.status !== "Pending KYC"
-            : tab === "Team Leads (1–5P)"
-              ? /team|1–5p/i.test(pandit.teamCapability)
-              : tab === "On Puja Duty"
-                ? /duty/i.test(pandit.status)
-                : pandit.kyc !== "Verified");
-        return matchesSearch && matchesTab;
-      }),
-    [pandits, search, tab],
-  );
+  const filtered = pandits.filter((pandit) => {
+    const haystack =
+      `${pandit.name} ${pandit.id} ${pandit.city} ${pandit.specialties.join(" ")}`.toLowerCase();
+    const matchesSearch = haystack.includes(search.toLowerCase());
+    const matchesTab =
+      tab === tabs[0] ||
+      (tab === "Available"
+        ? pandit.availability && pandit.status !== "Pending KYC"
+        : tab === "Team Leads (1–5P)"
+          ? /team|1–5p/i.test(pandit.teamCapability)
+          : tab === "On Puja Duty"
+            ? /duty/i.test(pandit.status)
+            : pandit.kyc !== "Verified");
+    return matchesSearch && matchesTab;
+  });
   const pageSize = 6;
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page, totalPages);

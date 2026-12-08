@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   CalendarDays,
   Download,
@@ -85,58 +85,56 @@ function Users() {
   const footerRef = useRef(null);
   const rowRef = useRef(null);
 
-  const filteredUsers = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
-    return usersData.filter((user) => {
-      const statusMatches =
-        statusFilter === "All Users" || user.status === statusFilter;
-      const queryMatches =
-        !normalizedQuery ||
-        `${user.name} ${user.mobile} ${user.id}`
-          .toLowerCase()
-          .includes(normalizedQuery);
-      return statusMatches && queryMatches;
-    });
-  }, [query, statusFilter]);
-
-  const recalculatePageSize = useCallback(() => {
-    const panel = pageRef.current;
-    const toolbar = toolbarRef.current;
-    const tableHead = tableHeadRef.current;
-    const footer = footerRef.current;
-    const row = rowRef.current;
-    if (!panel || !toolbar || !tableHead || !footer || !row) return;
-
-    const panelTop = panel.getBoundingClientRect().top;
-    const footerHeight = footer.getBoundingClientRect().height;
-    const toolbarHeight = toolbar.getBoundingClientRect().height;
-    const tableHeadHeight = tableHead.getBoundingClientRect().height;
-    const bottomPadding =
-      Number.parseFloat(getComputedStyle(panel).paddingBottom) || 0;
-    const availableRowSpace = Math.max(
-      0,
-      window.innerHeight -
-        panelTop -
-        toolbarHeight -
-        tableHeadHeight -
-        footerHeight -
-        bottomPadding,
-    );
-    const measuredRowHeight = row.getBoundingClientRect().height;
-    if (!measuredRowHeight) return;
-
-    const nextPageSize = Math.max(
-      1,
-      Math.floor(availableRowSpace / measuredRowHeight),
-    );
-    if (pageSizeRef.current !== nextPageSize) {
-      pageSizeRef.current = nextPageSize;
-      setPageSize(nextPageSize);
-      setPage(1);
-    }
-  }, []);
+  const normalizedQuery = query.trim().toLowerCase();
+  const filteredUsers = usersData.filter((user) => {
+    const matchesStatus =
+      statusFilter === "All Users" || user.status === statusFilter;
+    const matchesQuery =
+      !normalizedQuery ||
+      `${user.name} ${user.mobile} ${user.id}`
+        .toLowerCase()
+        .includes(normalizedQuery);
+    return matchesStatus && matchesQuery;
+  });
 
   useEffect(() => {
+    const recalculatePageSize = () => {
+      const panel = pageRef.current;
+      const toolbar = toolbarRef.current;
+      const tableHead = tableHeadRef.current;
+      const footer = footerRef.current;
+      const row = rowRef.current;
+      if (!panel || !toolbar || !tableHead || !footer || !row) return;
+
+      const panelTop = panel.getBoundingClientRect().top;
+      const footerHeight = footer.getBoundingClientRect().height;
+      const toolbarHeight = toolbar.getBoundingClientRect().height;
+      const tableHeadHeight = tableHead.getBoundingClientRect().height;
+      const bottomPadding =
+        Number.parseFloat(getComputedStyle(panel).paddingBottom) || 0;
+      const availableRowSpace = Math.max(
+        0,
+        window.innerHeight -
+          panelTop -
+          toolbarHeight -
+          tableHeadHeight -
+          footerHeight -
+          bottomPadding,
+      );
+      const measuredRowHeight = row.getBoundingClientRect().height;
+      if (!measuredRowHeight) return;
+
+      const nextPageSize = Math.max(
+        1,
+        Math.floor(availableRowSpace / measuredRowHeight),
+      );
+      if (pageSizeRef.current !== nextPageSize) {
+        pageSizeRef.current = nextPageSize;
+        setPageSize(nextPageSize);
+        setPage(1);
+      }
+    };
+
     recalculatePageSize();
     const nodes = [
       pageRef.current,
@@ -154,7 +152,7 @@ function Users() {
       window.removeEventListener("resize", recalculatePageSize);
       window.visualViewport?.removeEventListener("resize", recalculatePageSize);
     };
-  }, [recalculatePageSize]);
+  }, []);
 
   const totalPages = Math.max(1, Math.ceil(filteredUsers.length / pageSize));
   const safePage = Math.min(page, totalPages);

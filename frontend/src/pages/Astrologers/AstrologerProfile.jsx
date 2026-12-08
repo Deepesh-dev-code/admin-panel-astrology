@@ -10,7 +10,6 @@ import {
   Save,
   ShieldCheck,
 } from "lucide-react";
-import { useAstro } from "./AstrologersContext";
 import { Button, PageHeading, Panel, Pill } from "./components/ui";
 function InlineField({
   value,
@@ -152,9 +151,12 @@ function InlinePillField({ value, onChange, tone, options }) {
   );
 }
 
-export default function AstrologerProfile() {
+export default function AstrologerProfile({
+  astrologers,
+  categories,
+  updateAstrologer,
+}) {
   const { astrologerId } = useParams();
-  const { astrologers, updateAstrologer, categories } = useAstro();
   const a = astrologers.find((x) => x.id === astrologerId);
   const [tab, setTab] = useState("Recent Consultations");
   const [playing, setPlaying] = useState(false);

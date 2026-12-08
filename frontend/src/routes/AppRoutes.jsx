@@ -1,4 +1,5 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { useState } from "react";
+import { BrowserRouter, Route, Routes, useParams } from "react-router-dom";
 
 import AdminLayout from "../layout/AdminLayout";
 
@@ -8,7 +9,10 @@ import Users from "../pages/Users/Users";
 import UserProfile from "../pages/Users/UserProfile";
 
 // Astrologers
-import { AstrologersProvider } from "../pages/Astrologers/AstrologersContext";
+import {
+  initialAstrologers,
+  initialCategories,
+} from "../pages/Astrologers/data/mockData";
 import Astrologers from "../pages/Astrologers/Astrologers";
 import AstrologerProfile from "../pages/Astrologers/AstrologerProfile";
 import ReviewApplication from "../pages/Astrologers/ReviewApplication";
@@ -17,71 +21,234 @@ import Categories from "../pages/AstrologerCategories/Categories";
 import CategoryForm from "../pages/AstrologerCategories/CategoryForm";
 
 // Pandits
-import { PanditsProvider } from "../pages/Pandits/PanditsContext";
+import { initialPandits } from "../pages/Pandits/data/mockData";
 import Pandits from "../pages/Pandits/Pandits";
 import AddPandit from "../pages/Pandits/AddPandit";
 import PanditProfile from "../pages/Pandits/PanditProfile";
 
 // Temples
-import { TemplesProvider } from "../pages/Temples/TemplesContext";
+import { initialTemples } from "../pages/Temples/data/templesData";
 import Temples from "../pages/Temples/Temples";
 import AddTemple from "../pages/Temples/AddTemple";
 import TempleProfile from "../pages/Temples/TempleProfile";
 
+function CategoryFormRoute(props) {
+  const { categoryId } = useParams();
+  return (
+    <CategoryForm
+      key={categoryId || "new"}
+      {...props}
+      categoryId={categoryId}
+    />
+  );
+}
+
 function AppRoutes() {
+  const [astrologers, setAstrologers] = useState(initialAstrologers);
+  const [categories, setCategories] = useState(initialCategories);
+  const [pandits, setPandits] = useState(initialPandits);
+  const [temples, setTemples] = useState(initialTemples);
+
+  function updateAstrologer(id, updates) {
+    setAstrologers((current) =>
+      current.map((astrologer) =>
+        astrologer.id === id ? { ...astrologer, ...updates } : astrologer,
+      ),
+    );
+  }
+
+  function addAstrologer(data) {
+    setAstrologers((current) => [
+      {
+        ...data,
+        id: `AST-${2100 + current.length}`,
+        avatar: (data.name || "NA")
+          .split(/\s+/)
+          .slice(0, 2)
+          .map((part) => part[0])
+          .join("")
+          .toUpperCase(),
+        status: "Offline",
+        application: data.application || "Approved",
+        rating: 0,
+        reviews: 0,
+        consultations: 0,
+        earnings: 0,
+        joined: "Today",
+        kyc: "Pending",
+        intro: "Pending Review",
+      },
+      ...current,
+    ]);
+  }
+
+  function updateCategory(id, updates) {
+    setCategories((current) =>
+      current.map((category) =>
+        category.id === id ? { ...category, ...updates } : category,
+      ),
+    );
+  }
+
+  function addCategory(data) {
+    setCategories((current) => [
+      ...current,
+      {
+        ...data,
+        id: `CAT-NEW-${String(current.length + 1).padStart(2, "0")}`,
+      },
+    ]);
+  }
+
+  function addPandit(pandit) {
+    setPandits((current) => [pandit, ...current]);
+  }
+
+  function updatePandit(id, updates) {
+    setPandits((current) =>
+      current.map((pandit) =>
+        pandit.id === id ? { ...pandit, ...updates } : pandit,
+      ),
+    );
+  }
+
+  function addTemple(temple) {
+    setTemples((current) => [
+      ...current,
+      {
+        ...temple,
+        id: `TMP-${301 + current.length}`,
+        initials: temple.name
+          .split(/\s+/)
+          .slice(0, 2)
+          .map((part) => part[0])
+          .join("")
+          .toUpperCase(),
+        status: temple.active ? "Active Partner" : "Draft",
+        kyc: temple.verified ? "Verified" : "Pending",
+      },
+    ]);
+  }
+
+  function updateTemple(id, updates) {
+    setTemples((current) =>
+      current.map((temple) =>
+        temple.id === id ? { ...temple, ...updates } : temple,
+      ),
+    );
+  }
+
   return (
     <BrowserRouter>
-      <AstrologersProvider>
-        <PanditsProvider>
-          <TemplesProvider>
-            <Routes>
-              <Route element={<AdminLayout />}>
-                {/* Dashboard */}
-                <Route index element={<Dashboard />} />
+      <Routes>
+        <Route element={<AdminLayout />}>
+          <Route index element={<Dashboard />} />
 
-                {/* Users */}
-                <Route path="users" element={<Users />} />
-                <Route path="users/:userId" element={<UserProfile />} />
+          <Route path="users" element={<Users />} />
+          <Route path="users/:userId" element={<UserProfile />} />
 
-                {/* Astrologers */}
-                <Route path="astrologers" element={<Astrologers />} />
-                <Route path="astrologers/new" element={<AddAstrologer />} />
-                <Route
-                  path="astrologers/:astrologerId/review"
-                  element={<ReviewApplication />}
-                />
-                <Route
-                  path="astrologers/:astrologerId"
-                  element={<AstrologerProfile />}
-                />
+          <Route
+            path="astrologers"
+            element={<Astrologers astrologers={astrologers} />}
+          />
+          <Route
+            path="astrologers/new"
+            element={
+              <AddAstrologer
+                categories={categories}
+                addAstrologer={addAstrologer}
+              />
+            }
+          />
+          <Route
+            path="astrologers/:astrologerId/review"
+            element={
+              <ReviewApplication
+                astrologers={astrologers}
+                updateAstrologer={updateAstrologer}
+              />
+            }
+          />
+          <Route
+            path="astrologers/:astrologerId"
+            element={
+              <AstrologerProfile
+                astrologers={astrologers}
+                categories={categories}
+                updateAstrologer={updateAstrologer}
+              />
+            }
+          />
 
-                {/* Astrologer Categories */}
-                <Route path="astrologer-categories" element={<Categories />} />
-                <Route
-                  path="astrologer-categories/new"
-                  element={<CategoryForm />}
-                />
-                <Route
-                  path="astrologer-categories/:categoryId/edit"
-                  element={<CategoryForm />}
-                />
+          <Route
+            path="astrologer-categories"
+            element={
+              <Categories
+                categories={categories}
+                astrologers={astrologers}
+                updateCategory={updateCategory}
+              />
+            }
+          />
+          <Route
+            path="astrologer-categories/new"
+            element={
+              <CategoryFormRoute
+                categories={categories}
+                addCategory={addCategory}
+                updateCategory={updateCategory}
+              />
+            }
+          />
+          <Route
+            path="astrologer-categories/:categoryId/edit"
+            element={
+              <CategoryFormRoute
+                categories={categories}
+                addCategory={addCategory}
+                updateCategory={updateCategory}
+              />
+            }
+          />
 
-                {/* Pandits */}
-                <Route path="pandits" element={<Pandits />} />
-                <Route path="pandits/new" element={<AddPandit />} />
-                <Route path="pandits/:panditId" element={<PanditProfile />} />
+          <Route
+            path="pandits"
+            element={<Pandits pandits={pandits} />}
+          />
+          <Route
+            path="pandits/new"
+            element={<AddPandit addPandit={addPandit} />}
+          />
+          <Route
+            path="pandits/:panditId"
+            element={
+              <PanditProfile
+                pandits={pandits}
+                updatePandit={updatePandit}
+              />
+            }
+          />
 
-                {/* Temples */}
-                <Route path="temples" element={<Temples />} />
-                <Route path="temples/new" element={<AddTemple />} />
-                <Route path="temples/:templeId" element={<TempleProfile />} />
-                {/* Fallback */}
-                <Route path="*" element={<Dashboard />} />
-              </Route>
-            </Routes>
-          </TemplesProvider>
-        </PanditsProvider>
-      </AstrologersProvider>
+          <Route
+            path="temples"
+            element={<Temples temples={temples} />}
+          />
+          <Route
+            path="temples/new"
+            element={<AddTemple addTemple={addTemple} />}
+          />
+          <Route
+            path="temples/:templeId"
+            element={
+              <TempleProfile
+                temples={temples}
+                updateTemple={updateTemple}
+              />
+            }
+          />
+          <Route path="*" element={<Dashboard />} />
+        </Route>
+      </Routes>
     </BrowserRouter>
   );
 }

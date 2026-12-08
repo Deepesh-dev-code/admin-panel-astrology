@@ -1,7 +1,6 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Grid2X2, Plus } from "lucide-react";
-import { useAstro } from "../Astrologers/AstrologersContext";
 import {
   Button,
   PageHeading,
@@ -10,24 +9,19 @@ import {
   SearchBox,
   Stat,
 } from "../Astrologers/components/ui";
-export default function Categories() {
-  const { categories, astrologers, updateCategory } = useAstro();
+export default function Categories({ categories, astrologers, updateCategory }) {
   const nav = useNavigate();
   const [filter, setFilter] = useState("All Categories");
   const [query, setQuery] = useState("");
-  const list = useMemo(
-    () =>
-      categories.filter(
-        (c) =>
-          (filter === "All Categories" ||
-            (filter === "Active"
-              ? c.status === "Active"
-              : c.status !== "Active")) &&
-          `${c.name} ${c.id} ${c.tagline}`
-            .toLowerCase()
-            .includes(query.toLowerCase()),
-      ),
-    [categories, filter, query],
+  const list = categories.filter(
+    (category) =>
+      (filter === "All Categories" ||
+        (filter === "Active"
+          ? category.status === "Active"
+          : category.status !== "Active")) &&
+      `${category.name} ${category.id} ${category.tagline}`
+        .toLowerCase()
+        .includes(query.toLowerCase()),
   );
   return (
     <main className="min-h-[calc(100vh-61px)] bg-[#f8f6f2] px-[26px] pt-5 pb-8 max-[820px]:px-4 max-[560px]:px-3 [&_button:not(:disabled)]:cursor-pointer [&_button]:transition-colors [&_a]:cursor-pointer">

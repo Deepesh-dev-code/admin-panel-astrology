@@ -1,31 +1,21 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
-  Landmark,
-  MapPin,
   UsersRound,
   Video,
   ShieldCheck,
-  Sparkles,
-  CalendarClock,
   Save,
   MessageSquare,
   ExternalLink,
-  Clock3,
   Radio,
   CheckCircle2,
-  ClipboardList,
   IndianRupee,
-  Eye,
-  Settings2,
 } from "lucide-react";
-import { useTemples } from "./TemplesContext";
 import {
   Button,
   Field,
   Input,
-  PageHeading,
   Panel,
   Pill,
   Select,
@@ -76,10 +66,9 @@ function Metric({ label, value, icon: Icon, tone = "amber" }) {
     </div>
   );
 }
-export default function TempleProfile() {
+export default function TempleProfile({ temples, updateTemple }) {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { temples, updateTemple } = useTemples();
   const temple = temples.find((t) => t.id === id) || temples[0];
   const [tab, setTab] = useState("Operations Overview");
   const [form, setForm] = useState({ ...temple });
@@ -92,24 +81,23 @@ export default function TempleProfile() {
     "Darshan & Streaming",
     "Verification & Payouts",
   ];
-  const assigned = useMemo(
-    () =>
-      Array.from({ length: Math.min(form.pandits || 12, 8) }, (_, i) => ({
-        name: [
-          form.head || "Pt. Radheshyam Mishra",
-          "Pt. Harishankar Tiwari",
-          "Pt. Subramanian Iyer",
-          "Pt. Girish Kulkarni",
-        ][i % 4],
-        role:
-          i === 0
-            ? "Head Priest / Lead Pandit"
-            : i % 2
-              ? "Ritual Specialist"
-              : "Temple Priest",
-        status: i % 3 === 1 ? "On Duty" : "Available",
-      })),
-    [form.head, form.pandits],
+  const assigned = Array.from(
+    { length: Math.min(form.pandits || 12, 8) },
+    (_, index) => ({
+      name: [
+        form.head || "Pt. Radheshyam Mishra",
+        "Pt. Harishankar Tiwari",
+        "Pt. Subramanian Iyer",
+        "Pt. Girish Kulkarni",
+      ][index % 4],
+      role:
+        index === 0
+          ? "Head Priest / Lead Pandit"
+          : index % 2
+            ? "Ritual Specialist"
+            : "Temple Priest",
+      status: index % 3 === 1 ? "On Duty" : "Available",
+    }),
   );
   const save = () => {
     updateTemple(id, form);

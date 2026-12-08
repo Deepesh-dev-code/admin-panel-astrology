@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   Camera,
-  Check,
   GraduationCap,
   IdCard,
   ShieldCheck,
@@ -23,7 +22,6 @@ import {
   ritualOptions,
   serviceOptions,
 } from "./data/mockData";
-import { usePandits } from "./PanditsContext";
 
 const initialForm = {
   name: "",
@@ -127,8 +125,7 @@ function UploadTile({
   );
 }
 
-export default function AddPandit() {
-  const { addPandit } = usePandits();
+export default function AddPandit({ addPandit }) {
   const navigate = useNavigate();
   const [form, setForm] = useState(initialForm);
   const [photo, setPhoto] = useState(null);

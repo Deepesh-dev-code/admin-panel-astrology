@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -19,7 +19,6 @@ import {
   Award,
 } from "lucide-react";
 import { Button, Panel, Pill } from "../Astrologers/components/ui";
-import { usePandits } from "./PanditsContext";
 
 const ledger = [
   {
@@ -91,14 +90,10 @@ function Detail({ label, value, icon: Icon }) {
   );
 }
 
-export default function PanditProfile() {
+export default function PanditProfile({ pandits, updatePandit }) {
   const { panditId } = useParams();
-  const { pandits, updatePandit } = usePandits();
   const navigate = useNavigate();
-  const pandit = useMemo(
-    () => pandits.find((item) => item.id === panditId),
-    [pandits, panditId],
-  );
+  const pandit = pandits.find((item) => item.id === panditId);
   const [tab, setTab] = useState("Recent Pujas");
   const [dispatchOpen, setDispatchOpen] = useState(false);
   const [dispatchMode, setDispatchMode] = useState("Home Visit Puja");

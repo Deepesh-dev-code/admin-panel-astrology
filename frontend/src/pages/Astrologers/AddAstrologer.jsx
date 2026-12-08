@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Upload, Check } from "lucide-react";
-import { useAstro } from "./AstrologersContext";
 import {
   Button,
   Field,
@@ -11,8 +10,7 @@ import {
   Select,
   Textarea,
 } from "./components/ui";
-export default function AddAstrologer() {
-  const { categories, addAstrologer } = useAstro();
+export default function AddAstrologer({ categories, addAstrologer }) {
   const nav = useNavigate();
   const [form, setForm] = useState({
     name: "",
