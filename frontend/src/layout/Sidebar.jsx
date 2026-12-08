@@ -43,8 +43,8 @@ const groups = [
     items: [
       { label: "Users", icon: Users, to: "/users" },
       { label: "Astrologers", icon: Sparkles, to: "/astrologers" },
-      { label: "Pandits", icon: UserRound },
-      { label: "Temples", icon: Landmark },
+      { label: "Pandits", icon: UserRound, to: "/pandits" },
+      { label: "Temples", icon: Landmark, to: "/temples" },
       { label: "Puja", icon: Flame },
     ],
   },

@@ -51,7 +51,7 @@ export function Pill({ children, tone = "neutral" }) {
     purple: "bg-[#f0ebff] text-[#7552c8]",
     neutral: "bg-[#f2f0eb] text-[#777168]",
   };
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-1 text-[8px] font-bold ${colors[tone] || colors.neutral}`}>{children}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-1 text-[10px] font-bold ${colors[tone] || colors.neutral}`}>{children}</span>;
 }
 
 export function Stat({ label, value, icon: Icon, tone = "amber" }) {
