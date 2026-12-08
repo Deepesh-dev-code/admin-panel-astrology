@@ -1,2 +1,243 @@
-import {useEffect,useState} from "react";import {useNavigate,useParams} from "react-router-dom";import {Upload} from "lucide-react";import {useAstro} from "../Astrologers/AstrologersContext";import {Button,Field,Input,PageHeading,Panel,Select,Textarea,Pill} from "../Astrologers/components/ui";
-export default function CategoryForm(){const {categoryId}=useParams();const {categories,addCategory,updateCategory}=useAstro();const existing=categories.find(c=>c.id===categoryId);const nav=useNavigate();const [form,setForm]=useState({name:"",id:"",tagline:"",description:"",icon:"✦",order:categories.length+1,status:"Active",app:true,onboarding:true});useEffect(()=>{if(existing)setForm({...existing})},[existing]);const set=(k,v)=>setForm(f=>({...f,[k]:v}));const save=()=>{if(!form.name.trim())return;if(existing)updateCategory(existing.id,{...form});else addCategory({...form,id:form.id||`CAT-${form.name.toUpperCase().replace(/[^A-Z0-9]+/g,"-").slice(0,12)}`});nav("/astrologer-categories")};return <main className="min-h-[calc(100vh-61px)] bg-[#f8f6f2] px-[26px] pt-5 pb-8 max-[820px]:px-4 max-[560px]:px-3"><PageHeading title={existing?"Edit Astrologer Category":"Add New Astrologer Category"} description="Create a new consultation specialty and sync it across the Customer App, Astrologer App, and Website." back="/astrologer-categories" actions={<><Button variant="outline" onClick={()=>nav("/astrologer-categories")}>Cancel</Button><Button onClick={save}>Save & Publish Category</Button></>}/><div className="grid grid-cols-[minmax(0,1.6fr)_minmax(250px,.8fr)] items-start gap-4 max-[850px]:grid-cols-1"><Panel title="1. Basic Category Information" subtitle="Define how this consultation category appears"><div className="grid grid-cols-2 gap-3 max-[560px]:grid-cols-1"><Field label="CATEGORY NAME"><Input value={form.name} onChange={e=>set("name",e.target.value)} placeholder="e.g. Nadi Astrology"/></Field><Field label="CATEGORY CODE / SLUG"><Input value={form.id} onChange={e=>set("id",e.target.value)} placeholder="astromul.com/category/nadi-astrology"/></Field><div className="col-span-2 max-[560px]:col-span-1"><Field label="SHORT TAGLINE (SHOWN ON APP FILTER)"><Input value={form.tagline} onChange={e=>set("tagline",e.target.value)} placeholder="Short category description"/></Field></div><div className="col-span-2 max-[560px]:col-span-1"><Field label="DETAILED DESCRIPTION"><Textarea value={form.description} onChange={e=>set("description",e.target.value)} placeholder="Describe the consultation specialty..."/></Field></div><div className="flex items-center gap-3 rounded-lg border border-[#eee9e1] p-3"><span className="grid size-9 place-items-center rounded-lg bg-[#fff4dc] text-[#b78a23]">{form.icon}</span><div className="min-w-0 flex-1"><p className="text-[12px] font-bold">CATEGORY ICON (SVG / PNG)</p><p className="text-[11px] text-[#918b81]">128×128px transparent icon</p></div><Button variant="outline"><Upload size={12}/> Upload Icon</Button></div><Field label="DISPLAY ORDER & PRIORITY"><Select value={form.order} onChange={e=>set("order",Number(e.target.value))}>{Array.from({length:Math.max(categories.length+1,12)},(_,i)=><option key={i} value={i+1}>Position #{i+1} · {i===0?"Featured":"Standard Grid"}</option>)}</Select></Field></div></Panel><div className="grid gap-4"><Panel title="2. Visibility & Distribution" subtitle="Control visibility across platforms"><div className="grid gap-3">{[["Publish Category Immediately","Category will be live across all digital channels.","status"],["Show on Customer App","Included in top horizontal pill bar.","app"],["Available for Astrologer Onboarding","Astrologers can tag this as their primary skill.","onboarding"]].map(([t,d,k])=><div key={k} className="flex items-start justify-between gap-2 rounded-lg bg-[#faf9f6] p-3"><div><p className="text-[12px] font-bold">{t}</p><p className="mt-1 text-[11px] leading-4 text-[#918b81]">{d}</p></div><input type="checkbox" checked={k==="status"?form.status==="Active":form[k]} onChange={e=>set(k,k==="status"?(e.target.checked?"Active":"Hidden"):e.target.checked)} className="mt-1 size-4 accent-[#e6a71a]"/></div>)}</div><p className="mt-3 rounded-lg bg-[#fff7e7] p-3 text-[11px] leading-4 text-[#92702c]">Once published, astrologers can tag this specialty in their profile and seekers can filter experts using this category.</p></Panel><Panel title="3. Live App Preview" subtitle="Real-time render inside the AstroMul mobile app"><div className="rounded-[12px] border border-[#eee9e1] bg-[#faf9f6] p-3"><p className="text-[10px] font-bold text-[#918b81]">HOME TAB FILTER PILL:</p><div className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#f3ad1d] px-3 py-2 text-[12px] font-bold"><span>{form.icon}</span>{form.name||"Category Name"}</div><p className="mt-4 text-[10px] font-bold text-[#918b81]">CONSULTATION CATEGORY CARD:</p><div className="mt-2 flex items-center gap-2 rounded-lg border border-[#eee9e1] bg-white p-3"><span className="grid size-8 place-items-center rounded-lg bg-[#fff4dc]">{form.icon}</span><div className="min-w-0 flex-1"><p className="text-[12px] font-bold">{form.name||"Category Name"}</p><p className="truncate text-[10px] text-[#918b81]">{form.tagline||"Category tagline"}</p></div><Pill tone={form.status==="Active"?"green":"neutral"}>{form.status}</Pill></div><div className="mt-3 flex items-center justify-between"><span className="text-[11px] text-[#77736c]">Discovery Readiness</span><Pill tone="green">100% Synced</Pill></div></div></Panel></div></div></main>}
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { Upload } from "lucide-react";
+import { useAstro } from "../Astrologers/AstrologersContext";
+import {
+  Button,
+  Field,
+  Input,
+  PageHeading,
+  Panel,
+  Select,
+  Textarea,
+  Pill,
+} from "../Astrologers/components/ui";
+export default function CategoryForm() {
+  const { categoryId } = useParams();
+  const { categories, addCategory, updateCategory } = useAstro();
+  const existing = categories.find((c) => c.id === categoryId);
+  const nav = useNavigate();
+  const [form, setForm] = useState({
+    name: "",
+    id: "",
+    tagline: "",
+    description: "",
+    icon: "✦",
+    order: categories.length + 1,
+    status: "Active",
+    app: true,
+    onboarding: true,
+  });
+  useEffect(() => {
+    if (existing) setForm({ ...existing });
+  }, [existing]);
+  const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
+  const save = () => {
+    if (!form.name.trim()) return;
+    if (existing) updateCategory(existing.id, { ...form });
+    else
+      addCategory({
+        ...form,
+        id:
+          form.id ||
+          `CAT-${form.name
+            .toUpperCase()
+            .replace(/[^A-Z0-9]+/g, "-")
+            .slice(0, 12)}`,
+      });
+    nav("/astrologer-categories");
+  };
+  return (
+    <main className="min-h-[calc(100vh-61px)] bg-[#f8f6f2] px-[26px] pt-5 pb-8 max-[820px]:px-4 max-[560px]:px-3">
+      <PageHeading
+        title={
+          existing ? "Edit Astrologer Category" : "Add New Astrologer Category"
+        }
+        description="Create a new consultation specialty and sync it across the Customer App, Astrologer App, and Website."
+        back="/astrologer-categories"
+        actions={
+          <>
+            <Button
+              variant="outline"
+              onClick={() => nav("/astrologer-categories")}
+            >
+              Cancel
+            </Button>
+            <Button onClick={save}>Save & Publish Category</Button>
+          </>
+        }
+      />
+      <div className="grid grid-cols-[minmax(0,1.6fr)_minmax(250px,.8fr)] items-start gap-4 max-[850px]:grid-cols-1">
+        <Panel
+          title="1. Basic Category Information"
+          subtitle="Define how this consultation category appears"
+        >
+          <div className="grid grid-cols-2 gap-3 max-[560px]:grid-cols-1">
+            <Field label="CATEGORY NAME">
+              <Input
+                value={form.name}
+                onChange={(e) => set("name", e.target.value)}
+                placeholder="e.g. Nadi Astrology"
+              />
+            </Field>
+            <Field label="CATEGORY CODE / SLUG">
+              <Input
+                value={form.id}
+                onChange={(e) => set("id", e.target.value)}
+                placeholder="astromul.com/category/nadi-astrology"
+              />
+            </Field>
+            <div className="col-span-2 max-[560px]:col-span-1">
+              <Field label="SHORT TAGLINE (SHOWN ON APP FILTER)">
+                <Input
+                  value={form.tagline}
+                  onChange={(e) => set("tagline", e.target.value)}
+                  placeholder="Short category description"
+                />
+              </Field>
+            </div>
+            <div className="col-span-2 max-[560px]:col-span-1">
+              <Field label="DETAILED DESCRIPTION">
+                <Textarea
+                  value={form.description}
+                  onChange={(e) => set("description", e.target.value)}
+                  placeholder="Describe the consultation specialty..."
+                />
+              </Field>
+            </div>
+            <div className="flex items-center gap-3 rounded-lg border border-[#eee9e1] p-3">
+              <span className="grid size-9 place-items-center rounded-lg bg-[#fff4dc] text-[#b78a23]">
+                {form.icon}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[12px] font-bold">
+                  CATEGORY ICON (SVG / PNG)
+                </p>
+                <p className="text-[11px] text-[#918b81]">
+                  128×128px transparent icon
+                </p>
+              </div>
+              <Button variant="outline">
+                <Upload size={12} /> Upload Icon
+              </Button>
+            </div>
+            <Field label="DISPLAY ORDER & PRIORITY">
+              <Select
+                value={form.order}
+                onChange={(e) => set("order", Number(e.target.value))}
+              >
+                {Array.from(
+                  { length: Math.max(categories.length + 1, 12) },
+                  (_, i) => (
+                    <option key={i} value={i + 1}>
+                      Position #{i + 1} ·{" "}
+                      {i === 0 ? "Featured" : "Standard Grid"}
+                    </option>
+                  ),
+                )}
+              </Select>
+            </Field>
+          </div>
+        </Panel>
+        <div className="grid gap-4">
+          <Panel
+            title="2. Visibility & Distribution"
+            subtitle="Control visibility across platforms"
+          >
+            <div className="grid gap-3">
+              {[
+                [
+                  "Publish Category Immediately",
+                  "Category will be live across all digital channels.",
+                  "status",
+                ],
+                [
+                  "Show on Customer App",
+                  "Included in top horizontal pill bar.",
+                  "app",
+                ],
+                [
+                  "Available for Astrologer Onboarding",
+                  "Astrologers can tag this as their primary skill.",
+                  "onboarding",
+                ],
+              ].map(([t, d, k]) => (
+                <div
+                  key={k}
+                  className="flex items-start justify-between gap-2 rounded-lg bg-[#faf9f6] p-3"
+                >
+                  <div>
+                    <p className="text-[12px] font-bold">{t}</p>
+                    <p className="mt-1 text-[11px] leading-4 text-[#918b81]">
+                      {d}
+                    </p>
+                  </div>
+                  <input
+                    type="checkbox"
+                    checked={
+                      k === "status" ? form.status === "Active" : form[k]
+                    }
+                    onChange={(e) =>
+                      set(
+                        k,
+                        k === "status"
+                          ? e.target.checked
+                            ? "Active"
+                            : "Hidden"
+                          : e.target.checked,
+                      )
+                    }
+                    className="mt-1 size-4 accent-[#e6a71a]"
+                  />
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 rounded-lg bg-[#fff7e7] p-3 text-[11px] leading-4 text-[#92702c]">
+              Once published, astrologers can tag this specialty in their
+              profile and seekers can filter experts using this category.
+            </p>
+          </Panel>
+          <Panel
+            title="3. Live App Preview"
+            subtitle="Real-time render inside the AstroMul mobile app"
+          >
+            <div className="rounded-[12px] border border-[#eee9e1] bg-[#faf9f6] p-3">
+              <p className="text-[10px] font-bold text-[#918b81]">
+                HOME TAB FILTER PILL:
+              </p>
+              <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#f3ad1d] px-3 py-2 text-[12px] font-bold">
+                <span>{form.icon}</span>
+                {form.name || "Category Name"}
+              </div>
+              <p className="mt-4 text-[10px] font-bold text-[#918b81]">
+                CONSULTATION CATEGORY CARD:
+              </p>
+              <div className="mt-2 flex items-center gap-2 rounded-lg border border-[#eee9e1] bg-white p-3">
+                <span className="grid size-8 place-items-center rounded-lg bg-[#fff4dc]">
+                  {form.icon}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[12px] font-bold">
+                    {form.name || "Category Name"}
+                  </p>
+                  <p className="truncate text-[10px] text-[#918b81]">
+                    {form.tagline || "Category tagline"}
+                  </p>
+                </div>
+                <Pill tone={form.status === "Active" ? "green" : "neutral"}>
+                  {form.status}
+                </Pill>
+              </div>
+              <div className="mt-3 flex items-center justify-between">
+                <span className="text-[11px] text-[#77736c]">
+                  Discovery Readiness
+                </span>
+                <Pill tone="green">100% Synced</Pill>
+              </div>
+            </div>
+          </Panel>
+        </div>
+      </div>
+    </main>
+  );
+}

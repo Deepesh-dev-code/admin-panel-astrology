@@ -110,11 +110,24 @@ function Sidebar({ isOpen, onClose }) {
     : "max-[820px]:-translate-x-full max-[820px]:invisible";
 
   return (
-    <aside className={`fixed inset-y-0 left-0 z-[5] flex w-[286px] flex-col overflow-y-auto border-r border-[#eeeae2] bg-white px-[23px] pt-[27px] pb-6 transition-transform duration-300 ease-in-out max-[1100px]:w-[245px] max-[1100px]:px-4 max-[820px]:z-20 max-[820px]:h-full max-[820px]:max-h-none max-[820px]:w-[286px] max-[820px]:max-w-[85vw] max-[820px]:border-b-0 max-[820px]:px-[17px] ${drawerState}`}>
-      <a onClick={onClose} className="mx-[10px] mb-7 flex items-center gap-[13px] text-[#242321] no-underline max-[820px]:m-0 max-[820px]:mb-6" href="/" aria-label="AstroMul Admin Controller">
-        <img className="size-[42px] flex-[0_0_42px] rounded-full border border-[#f3bb4d] object-contain max-[820px]:size-[35px] max-[820px]:flex-[0_0_35px]" src="/images/astromul-logo.webp" alt="AstroMul zodiac logo" />
+    <aside
+      className={`fixed inset-y-0 left-0 z-[5] flex w-[286px] flex-col overflow-y-auto border-r border-[#eeeae2] bg-white px-[23px] pt-[27px] pb-6 transition-transform duration-300 ease-in-out max-[1100px]:w-[245px] max-[1100px]:px-4 max-[820px]:z-20 max-[820px]:h-full max-[820px]:max-h-none max-[820px]:w-[286px] max-[820px]:max-w-[85vw] max-[820px]:border-b-0 max-[820px]:px-[17px] ${drawerState}`}
+    >
+      <a
+        onClick={onClose}
+        className="mx-[10px] mb-7 flex items-center gap-[13px] text-[#242321] no-underline max-[820px]:m-0 max-[820px]:mb-6"
+        href="/"
+        aria-label="AstroMul Admin Controller"
+      >
+        <img
+          className="size-[42px] flex-[0_0_42px] rounded-full border border-[#f3bb4d] object-contain max-[820px]:size-[35px] max-[820px]:flex-[0_0_35px]"
+          src="/images/astromul-logo.webp"
+          alt="AstroMul zodiac logo"
+        />
         <span className="grid gap-px">
-          <strong className="text-[19px] tracking-[-.5px] max-[820px]:text-base">AstroMul</strong>
+          <strong className="text-[19px] tracking-[-.5px] max-[820px]:text-base">
+            AstroMul
+          </strong>
           <small className="text-[13px] text-[#88847d]">Admin</small>
         </span>
       </a>
@@ -126,14 +139,22 @@ function Sidebar({ isOpen, onClose }) {
       >
         <X size={18} aria-hidden="true" />
       </button>
-      <nav id="mobile-primary-navigation" className="flex flex-col gap-[19px]" aria-label="Main navigation">
+      <nav
+        id="mobile-primary-navigation"
+        className="flex flex-col gap-[19px]"
+        aria-label="Main navigation"
+      >
         {groups.map((group) => (
           <div className="nav-group" key={group.label}>
-            <p className="mb-[7px] ml-[14px] text-[10px] font-bold tracking-[.045em] text-[#99958e]">{group.label}</p>
-            {group.items.map(({ label, icon: Icon, to }) => (
+            <p className="mb-[7px] ml-[14px] text-[10px] font-bold tracking-[.045em] text-[#99958e]">
+              {group.label}
+            </p>
+            {group.items.map(({ label, icon: Icon, to }) =>
               to ? (
                 <NavLink
-                  className={({ isActive }) => `flex min-h-[39px] items-center gap-[14px] rounded-[13px] px-[14px] text-[14px] text-[#77736c] no-underline transition-colors duration-150 hover:bg-[#f7f5f0] hover:text-[#292722]${isActive ? " bg-[#f3ad1d] font-semibold text-[#17140e] hover:bg-[#f3ad1d] hover:text-[#17140e]" : ""}`}
+                  className={({ isActive }) =>
+                    `flex min-h-[39px] items-center gap-[14px] rounded-[13px] px-[14px] text-[14px] text-[#77736c] no-underline transition-colors duration-150 hover:bg-[#f7f5f0] hover:text-[#292722]${isActive ? " bg-[#f3ad1d] font-semibold text-[#17140e] hover:bg-[#f3ad1d] hover:text-[#17140e]" : ""}`
+                  }
                   to={to}
                   key={label}
                   end={to === "/"}
@@ -150,8 +171,8 @@ function Sidebar({ isOpen, onClose }) {
                   <Icon size={18} strokeWidth={2} aria-hidden="true" />
                   <span>{label}</span>
                 </div>
-              )
-            ))}
+              ),
+            )}
           </div>
         ))}
       </nav>

@@ -29,7 +29,10 @@ function RevenueChart({ revenue }) {
         icon={ArrowUpRight}
         title="Platform Activity & Revenue"
         action={
-          <div className="flex items-center rounded-[18px] border border-[#eee9df] bg-[#faf8f4] p-0.5" aria-label="Chart range">
+          <div
+            className="flex items-center rounded-[18px] border border-[#eee9df] bg-[#faf8f4] p-0.5"
+            aria-label="Chart range"
+          >
             {["7 Days", "30 Days"].map((item) => (
               <button
                 className={`cursor-pointer rounded-[14px] border-0 px-[11px] py-[5px] text-[9px] ${range === item ? "bg-[#f3ad1d] font-semibold text-[#201a0e]" : "bg-transparent text-[#8e8981]"} max-[560px]:px-[7px] max-[560px]:text-[8px]`}
@@ -43,7 +46,9 @@ function RevenueChart({ revenue }) {
           </div>
         }
       />
-      <p className="mt-[3px] ml-[23px] text-[12px] text-[#a09b93] max-[560px]:ml-5 max-[560px]:text-[8px]">Weekly overview across Consultations, Puja & Store</p>
+      <p className="mt-[3px] ml-[23px] text-[12px] text-[#a09b93] max-[560px]:ml-5 max-[560px]:text-[8px]">
+        Weekly overview across Consultations, Puja & Store
+      </p>
       <div className="mt-[17px] w-full">
         <svg
           className="block h-[196px] w-full overflow-visible max-[560px]:h-[175px] min-[1500px]:h-[220px]"
@@ -59,25 +64,74 @@ function RevenueChart({ revenue }) {
           </defs>
           {[40, 85, 130, 175].map((y, index) => (
             <g key={y}>
-              <line x1="30" x2="560" y1={y} y2={y} stroke="#eeeae3" strokeDasharray="2 4" strokeWidth="1" />
-              <text x="0" y={y + 4} fill="#8f8a82" fontFamily="inherit" fontSize="10">
+              <line
+                x1="30"
+                x2="560"
+                y1={y}
+                y2={y}
+                stroke="#eeeae3"
+                strokeDasharray="2 4"
+                strokeWidth="1"
+              />
+              <text
+                x="0"
+                y={y + 4}
+                fill="#8f8a82"
+                fontFamily="inherit"
+                fontSize="10"
+              >
                 ₹{3 - index}L
               </text>
             </g>
           ))}
           <path d={area} fill="url(#revenue-fill)" />
-          <path d={curve} fill="none" stroke="#f0ad20" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" />
+          <path
+            d={curve}
+            fill="none"
+            stroke="#f0ad20"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2.5"
+          />
           {points.map((point) => (
             <g key={point.day}>
-              <circle cx={point.x} cy={point.y} r="3.5" fill="#fff" stroke="#f0ad20" strokeWidth="2" />
-              <text x={point.x} y="205" textAnchor="middle" fill="#8f8a82" fontSize="9">
+              <circle
+                cx={point.x}
+                cy={point.y}
+                r="3.5"
+                fill="#fff"
+                stroke="#f0ad20"
+                strokeWidth="2"
+              />
+              <text
+                x={point.x}
+                y="205"
+                textAnchor="middle"
+                fill="#8f8a82"
+                fontSize="9"
+              >
                 {point.day}
               </text>
             </g>
           ))}
           <g>
-            <rect x={points[points.length - 1].x - 42} y={points[points.length - 1].y - 31} width="66" height="20" rx="4" fill="#fff8e9" stroke="#efc35e" />
-            <text x={points[points.length - 1].x - 9} y={points[points.length - 1].y - 17} fill="#99680a" fontSize="9" fontWeight="700" textAnchor="middle">
+            <rect
+              x={points[points.length - 1].x - 42}
+              y={points[points.length - 1].y - 31}
+              width="66"
+              height="20"
+              rx="4"
+              fill="#fff8e9"
+              stroke="#efc35e"
+            />
+            <text
+              x={points[points.length - 1].x - 9}
+              y={points[points.length - 1].y - 17}
+              fill="#99680a"
+              fontSize="9"
+              fontWeight="700"
+              textAnchor="middle"
+            >
               {revenue.latest}
             </text>
           </g>

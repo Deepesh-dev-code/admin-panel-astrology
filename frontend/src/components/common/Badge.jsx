@@ -8,7 +8,9 @@ function Badge({ children, tone = "neutral", compact = false }) {
   };
 
   return (
-    <span className={`inline-flex min-h-[18px] items-center justify-center whitespace-nowrap rounded-xl text-[8px] font-semibold leading-[1.2] ${compact ? "gap-[5px] px-2 py-[3px]" : "px-[9px] py-0.5"} ${tones[tone] ?? tones.neutral}`}>
+    <span
+      className={`inline-flex min-h-[18px] items-center justify-center whitespace-nowrap rounded-xl text-[8px] font-semibold leading-[1.2] ${compact ? "gap-[5px] px-2 py-[3px]" : "px-[9px] py-0.5"} ${tones[tone] ?? tones.neutral}`}
+    >
       {children}
     </span>
   );

@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -14,12 +13,7 @@ import {
 } from "lucide-react";
 
 import { useTemples } from "./TemplesContext";
-import {
-  Button,
-  PageHeading,
-  Pill,
-  Stat,
-} from "../Astrologers/components/ui";
+import { Button, PageHeading, Pill, Stat } from "../Astrologers/components/ui";
 
 const filters = [
   "All Temples",
@@ -45,16 +39,15 @@ export default function Temples() {
   // Filter temples based on selected tab and search query
   const filtered = useMemo(() => {
     return temples.filter((t) => {
-      const q = `${t.name} ${t.deity} ${t.trust} ${t.city} ${t.id}`.toLowerCase();
+      const q =
+        `${t.name} ${t.deity} ${t.trust} ${t.city} ${t.id}`.toLowerCase();
 
       return (
         q.includes(search.toLowerCase()) &&
-        (
-          filter === filters[0] ||
+        (filter === filters[0] ||
           (filter === filters[1] && t.status === "Active Partner") ||
           (filter === filters[2] && /jyotirlinga/i.test(t.name)) ||
-          (filter === filters[3] && t.kyc !== "Verified")
-        )
+          (filter === filters[3] && t.kyc !== "Verified"))
       );
     });
   }, [temples, search, filter]);
@@ -65,12 +58,11 @@ export default function Temples() {
       if (!tableRef.current) return;
 
       const box = tableRef.current.getBoundingClientRect();
-      const rowHeight =
-        rowRef.current?.getBoundingClientRect().height || 74;
+      const rowHeight = rowRef.current?.getBoundingClientRect().height || 74;
 
       const available = Math.max(
         1,
-        Math.floor((window.innerHeight - box.top - 118) / rowHeight)
+        Math.floor((window.innerHeight - box.top - 118) / rowHeight),
       );
 
       setPageSize(Math.max(3, Math.min(8, available)));
@@ -92,25 +84,15 @@ export default function Temples() {
     };
   }, []);
 
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filtered.length / pageSize)
-  );
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
 
   const current = Math.min(page, totalPages);
 
-  const rows = filtered.slice(
-    (current - 1) * pageSize,
-    current * pageSize
-  );
+  const rows = filtered.slice((current - 1) * pageSize, current * pageSize);
 
-  const active = temples.filter(
-    (t) => t.status === "Active Partner"
-  ).length;
+  const active = temples.filter((t) => t.status === "Active Partner").length;
 
-  const pending = temples.filter(
-    (t) => t.kyc !== "Verified"
-  ).length;
+  const pending = temples.filter((t) => t.kyc !== "Verified").length;
 
   return (
     <main
@@ -151,11 +133,7 @@ export default function Temples() {
 
       {/* Dashboard Statistics */}
       <div className="mb-4 grid grid-cols-4 gap-3 max-[760px]:grid-cols-2">
-        <Stat
-          label="Total Temples"
-          value="48"
-          icon={Landmark}
-        />
+        <Stat label="Total Temples" value="48" icon={Landmark} />
 
         <Stat
           label="Active Partners"
@@ -373,14 +351,10 @@ export default function Temples() {
                     <td className="px-3 py-4">
                       <Pill
                         tone={
-                          t.status === "Active Partner"
-                            ? "neutral"
-                            : "amber"
+                          t.status === "Active Partner" ? "neutral" : "amber"
                         }
                       >
-                        <span className="mr-1 text-[#e8a916]">
-                          ●
-                        </span>
+                        <span className="mr-1 text-[#e8a916]">●</span>
                         {t.status}
                       </Pill>
                     </td>
@@ -424,9 +398,8 @@ export default function Temples() {
           "
         >
           <span className="text-[11px] text-[#89847c]">
-            Showing{" "}
-            {filtered.length ? (current - 1) * pageSize + 1 : 0}
-            –{Math.min(current * pageSize, filtered.length)} of{" "}
+            Showing {filtered.length ? (current - 1) * pageSize + 1 : 0}–
+            {Math.min(current * pageSize, filtered.length)} of{" "}
             {filtered.length || 48} partner temples
           </span>
 
@@ -448,8 +421,8 @@ export default function Temples() {
               (_, i) =>
                 Math.min(
                   Math.max(1, current - 1),
-                  Math.max(1, totalPages - 2)
-                ) + i
+                  Math.max(1, totalPages - 2),
+                ) + i,
             ).map((n) => (
               <button
                 type="button"
@@ -471,9 +444,7 @@ export default function Temples() {
 
             {totalPages > 4 && (
               <>
-                <span className="px-1 text-[#89847c]">
-                  …
-                </span>
+                <span className="px-1 text-[#89847c]">…</span>
 
                 <button
                   type="button"

@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import AdminLayout from "../layout/AdminLayout";
@@ -57,10 +56,7 @@ function AppRoutes() {
                 />
 
                 {/* Astrologer Categories */}
-                <Route
-                  path="astrologer-categories"
-                  element={<Categories />}
-                />
+                <Route path="astrologer-categories" element={<Categories />} />
                 <Route
                   path="astrologer-categories/new"
                   element={<CategoryForm />}
@@ -73,18 +69,12 @@ function AppRoutes() {
                 {/* Pandits */}
                 <Route path="pandits" element={<Pandits />} />
                 <Route path="pandits/new" element={<AddPandit />} />
-                <Route
-                  path="pandits/:panditId"
-                  element={<PanditProfile />}
-                />
+                <Route path="pandits/:panditId" element={<PanditProfile />} />
 
                 {/* Temples */}
                 <Route path="temples" element={<Temples />} />
                 <Route path="temples/new" element={<AddTemple />} />
-                <Route
-                  path="temples/:templeId"
-                  element={<TempleProfile />}
-                />
+                <Route path="temples/:templeId" element={<TempleProfile />} />
                 {/* Fallback */}
                 <Route path="*" element={<Dashboard />} />
               </Route>

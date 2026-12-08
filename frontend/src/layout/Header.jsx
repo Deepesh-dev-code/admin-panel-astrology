@@ -18,15 +18,25 @@ function Header({ mobileMenuOpen, onMenuClick }) {
           <span className="inline-block size-[6px] rounded-full bg-[#f0ad20]" />
           <span>AstroMul Ecosystem</span>
           <span className="text-[#aaa59d] max-[560px]:hidden">•</span>
-          <span className="text-[#96918a] max-[560px]:hidden">Centralized Controller</span>
+          <span className="text-[#96918a] max-[560px]:hidden">
+            Centralized Controller
+          </span>
         </div>
       </div>
       <div className="flex items-center gap-[9px]">
-        <button className="relative grid size-8 place-items-center rounded-full border border-[#eeeae3] bg-white text-[#504c45]" type="button" aria-label="Notifications">
+        <button
+          className="relative grid size-8 place-items-center rounded-full border border-[#eeeae3] bg-white text-[#504c45]"
+          type="button"
+          aria-label="Notifications"
+        >
           <Bell size={16} />
-          <span className="absolute -top-1 -right-[3px] grid size-[14px] place-items-center rounded-full bg-[#f0ad20] text-[8px] font-bold text-white">8</span>
+          <span className="absolute -top-1 -right-[3px] grid size-[14px] place-items-center rounded-full bg-[#f0ad20] text-[8px] font-bold text-white">
+            8
+          </span>
         </button>
-        <div className="grid size-[29px] place-items-center rounded-full bg-[#222] text-[9px] font-bold text-white">AD</div>
+        <div className="grid size-[29px] place-items-center rounded-full bg-[#222] text-[9px] font-bold text-white">
+          AD
+        </div>
         <div className="grid gap-0.5 text-[10px] text-[#292722] max-[560px]:hidden">
           <strong>Admin</strong>
           <span className="text-[9px] text-[#88847d]">Platform Controller</span>
