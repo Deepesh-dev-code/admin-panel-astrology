@@ -11,6 +11,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { Button, PageHeading, Panel, Pill } from "./components/ui";
+// Click-to-edit single-value control used throughout the profile panels.
 function InlineField({
   value,
   onChange,
@@ -69,6 +70,7 @@ function InlineField({
   );
 }
 
+// Click-to-edit multi-select control for category and language assignments.
 function InlineMultiField({
   value,
   options,
@@ -122,6 +124,7 @@ function InlineMultiField({
   );
 }
 
+// Inline status selector that displays the current value as a pill.
 function InlinePillField({ value, onChange, tone, options }) {
   const [editing, setEditing] = useState(false);
   if (!editing) {
@@ -158,6 +161,7 @@ export default function AstrologerProfile({
 }) {
   const { astrologerId } = useParams();
   const a = astrologers.find((x) => x.id === astrologerId);
+  // Keep unsaved field edits separate until the save action is selected.
   const [tab, setTab] = useState("Recent Consultations");
   const [playing, setPlaying] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -176,6 +180,7 @@ export default function AstrologerProfile({
     setDraft((current) => ({ ...current, [key]: value }));
     setSaved(false);
   };
+  // Apply profile updates to the shared astrologer collection.
   function updateAstrologer(id, updates) {
     setAstrologers((current) =>
       current.map((astrologer) =>
@@ -188,6 +193,7 @@ export default function AstrologerProfile({
       status: a.status === "Suspended" ? "Offline" : "Suspended",
     });
   };
+  // Normalize edited values before saving the profile to shared state.
   const saveChanges = () => {
     const changes = { ...draft };
     if (changes.rate !== undefined) changes.rate = Number(changes.rate) || 0;
@@ -234,6 +240,7 @@ export default function AstrologerProfile({
   ];
   return (
     <main className="min-h-[calc(100vh-61px)] bg-[#f8f6f2] px-[26px] pt-5 pb-8 max-[820px]:px-4 max-[560px]:px-3">
+      {/* Page actions and editable profile summary. */}
       <PageHeading
         title="Astrologer Profile & Controls"
         description="Manage verification documents, consultation rates, profile visibility, boost settings, achievement labels, and consultation earnings."
@@ -328,6 +335,7 @@ export default function AstrologerProfile({
         </div>
       </Panel>
       <div className="grid grid-cols-2 gap-4 max-[900px]:grid-cols-1">
+        {/* Editable profile details, categories, languages, and KYC documents. */}
         <Panel
           title="Profile, Expertise & KYC Documents"
           subtitle="Verified contact information and consultation credentials"
@@ -440,6 +448,7 @@ export default function AstrologerProfile({
             <Button variant="outline">View</Button>
           </div>
         </Panel>
+        {/* Boost placement and revenue split controls. */}
         <Panel
           title="Profile Boost & Revenue Split"
           subtitle="Campaign placement and platform commission"
@@ -519,6 +528,7 @@ export default function AstrologerProfile({
             </div>
           </div>
         </Panel>
+        {/* Introduction audio status and playback controls. */}
         <Panel
           title="Introduction Audio (30 Sec Public Bio)"
           subtitle="Approved audio displayed on seeker discovery cards"
@@ -553,6 +563,7 @@ export default function AstrologerProfile({
             <Button variant="danger">Remove</Button>
           </div>
         </Panel>
+        {/* Achievement labels and visibility overrides. */}
         <Panel
           title="Achievement Labels & Listing Controls"
           subtitle="Admin visibility and tag overrides"
@@ -580,6 +591,7 @@ export default function AstrologerProfile({
           </div>
         </Panel>
       </div>
+      {/* Consultation, boost, payout, and campaign history. */}
       <Panel
         className="mt-4"
         title="Consultations, Boost Ledger & Discount Offers"

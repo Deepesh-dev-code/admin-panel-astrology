@@ -33,6 +33,7 @@ import {
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
+// Sidebar groups define labels, icons, and the existing navigable destinations.
 const groups = [
   {
     label: "OVERVIEW",
@@ -105,6 +106,7 @@ const groups = [
 ];
 
 function Sidebar({ isOpen, onClose }) {
+  // Drawer visibility changes only at the mobile breakpoint.
   const drawerState = isOpen
     ? "max-[820px]:translate-x-0 max-[820px]:visible"
     : "max-[820px]:-translate-x-full max-[820px]:invisible";
@@ -113,6 +115,7 @@ function Sidebar({ isOpen, onClose }) {
     <aside
       className={`fixed inset-y-0 left-0 z-[5] flex w-[286px] flex-col overflow-y-auto border-r border-[#eeeae2] bg-white px-[23px] pt-[27px] pb-6 transition-transform duration-300 ease-in-out max-[1100px]:w-[245px] max-[1100px]:px-4 max-[820px]:z-20 max-[820px]:h-full max-[820px]:max-h-none max-[820px]:w-[286px] max-[820px]:max-w-[85vw] max-[820px]:border-b-0 max-[820px]:px-[17px] ${drawerState}`}
     >
+      {/* Brand header and drawer close control. */}
       <a
         onClick={onClose}
         className="mx-[10px] mb-7 flex items-center gap-[13px] text-[#242321] no-underline max-[820px]:m-0 max-[820px]:mb-6"
@@ -144,6 +147,7 @@ function Sidebar({ isOpen, onClose }) {
         className="flex flex-col gap-[19px]"
         aria-label="Main navigation"
       >
+        {/* Route links and non-routed placeholder items share the same groups. */}
         {groups.map((group) => (
           <div className="nav-group" key={group.label}>
             <p className="mb-[7px] ml-[14px] text-[10px] font-bold tracking-[.045em] text-[#99958e]">

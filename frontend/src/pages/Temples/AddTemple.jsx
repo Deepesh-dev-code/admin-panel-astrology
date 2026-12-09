@@ -95,6 +95,7 @@ function Toggle({ checked, onChange, label, description }) {
 }
 export default function AddTemple({ setTemples }) {
   const navigate = useNavigate();
+  // New temple configuration fields and upload names.
   const [form, setForm] = useState({
     name: "",
     deity: "",
@@ -127,6 +128,7 @@ export default function AddTemple({ setTemples }) {
         ? form.rituals.filter((x) => x !== r)
         : [...form.rituals, r],
     );
+  // Add a temple record with its display defaults to shared temple state.
   function addTemple(temple) {
     setTemples((current) => [
       ...current,
@@ -144,6 +146,7 @@ export default function AddTemple({ setTemples }) {
       },
     ]);
   }
+  // Prepare and save the form as a draft or published partner.
   const save = (publish) => {
     addTemple({
       ...form,
@@ -177,6 +180,7 @@ export default function AddTemple({ setTemples }) {
   };
   return (
     <main className="min-h-[calc(100vh-61px)] bg-[#f8f6f2] px-[26px] pt-[24px] pb-8 max-[1100px]:px-[18px] max-[820px]:px-[17px] max-[560px]:px-3 max-[560px]:pt-4 [&_button:not(:disabled)]:cursor-pointer [&_button:not(:disabled)]:transition-colors [&_button:not(:disabled):hover]:brightness-[.98] [&_button:not(:disabled):focus-visible]:outline-none [&_button:not(:disabled):focus-visible]:ring-2 [&_button:not(:disabled):focus-visible]:ring-[#f0ad20] [&_button:not(:disabled):focus-visible]:ring-offset-2 [&_button:disabled]:cursor-not-allowed [&_select]:cursor-pointer [&_select:disabled]:cursor-not-allowed [&_select:focus-visible]:outline-none [&_select:focus-visible]:ring-2 [&_select:focus-visible]:ring-[#f0ad20] [&_select:focus-visible]:ring-offset-2">
+      {/* Temple heading, navigation, and publish action. */}
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
           <button
@@ -209,6 +213,7 @@ export default function AddTemple({ setTemples }) {
       </div>
       <div className="grid grid-cols-[minmax(0,1.85fr)_minmax(300px,1fr)] items-start gap-5 max-[950px]:grid-cols-1">
         <div className="grid min-w-0 gap-5">
+          {/* Temple identity, trust details, and daily ritual offerings. */}
           <Section
             number="1"
             kicker="Temple identity"
@@ -331,6 +336,7 @@ export default function AddTemple({ setTemples }) {
               </div>
             </div>
           </Section>
+          {/* Live darshan setup and trust document upload. */}
           <Section
             number="2"
             kicker="Live experience"
@@ -436,6 +442,7 @@ export default function AddTemple({ setTemples }) {
           </Section>
         </div>
         <div className="grid min-w-0 gap-5">
+          {/* Priest team mapping and offline execution settings. */}
           <Section
             number="4"
             kicker="Offline operations"
@@ -482,6 +489,7 @@ export default function AddTemple({ setTemples }) {
               </div>
             </div>
           </Section>
+          {/* Digital services and virtual dakshina settings. */}
           <Section
             number="5"
             kicker="Digital services"
@@ -528,6 +536,7 @@ export default function AddTemple({ setTemples }) {
               </Field>
             </div>
           </Section>
+          {/* Partner publication and discovery settings. */}
           <Section
             number="6"
             kicker="Publication controls"

@@ -24,6 +24,7 @@ const filters = [
 export default function Temples({ temples }) {
   const navigate = useNavigate();
 
+  // Listing filters and page controls.
   const [filter, setFilter] = useState(filters[0]);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -46,7 +47,7 @@ export default function Temples({ temples }) {
     );
   });
 
-  // Dynamically calculate visible table rows
+  // Recalculate visible table rows when the table or viewport changes.
   useEffect(() => {
     const measure = () => {
       if (!tableRef.current) return;
@@ -114,6 +115,7 @@ export default function Temples({ temples }) {
         [&_select:focus-visible]:ring-offset-2
       "
     >
+      {/* Page heading and Add Temple navigation. */}
       <PageHeading
         title="Temples Management"
         description="Manage partner temples, sacred shrines, trust authorities, assigned priest teams, and offline puja execution hubs."

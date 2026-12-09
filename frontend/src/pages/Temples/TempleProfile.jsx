@@ -70,10 +70,12 @@ export default function TempleProfile({ temples, setTemples }) {
   const { templeId } = useParams();
   const navigate = useNavigate();
   const temple = temples.find((t) => t.id === templeId) || temples[0];
+  // Selected tab, editable configuration, and save feedback.
   const [tab, setTab] = useState("Operations Overview");
   const [form, setForm] = useState({ ...temple });
   const [notice, setNotice] = useState("");
   const set = (k, v) => setForm((p) => ({ ...p, [k]: v }));
+  // Persist the edited form into the selected shared temple record.
   function updateTemple(id, updates) {
     setTemples((current) =>
       current.map((temple) =>
@@ -113,6 +115,7 @@ export default function TempleProfile({ temples, setTemples }) {
   };
   return (
     <main className="min-h-[calc(100vh-61px)] bg-[#f8f6f2] px-[26px] pt-[24px] pb-8 max-[1100px]:px-[18px] max-[820px]:px-[17px] max-[560px]:px-3 max-[560px]:pt-4 [&_button:not(:disabled)]:cursor-pointer [&_button:not(:disabled)]:transition-colors [&_button:not(:disabled):hover]:brightness-[.98] [&_button:not(:disabled):focus-visible]:outline-none [&_button:not(:disabled):focus-visible]:ring-2 [&_button:not(:disabled):focus-visible]:ring-[#f0ad20] [&_button:not(:disabled):focus-visible]:ring-offset-2 [&_button:disabled]:cursor-not-allowed [&_select]:cursor-pointer [&_select:disabled]:cursor-not-allowed [&_select:focus-visible]:outline-none [&_select:focus-visible]:ring-2 [&_select:focus-visible]:ring-[#f0ad20] [&_select:focus-visible]:ring-offset-2">
+      {/* Temple heading, partner controls, and saved-state notice. */}
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <button
@@ -165,6 +168,7 @@ export default function TempleProfile({ temples, setTemples }) {
           {notice}
         </div>
       )}
+      {/* Partner identity and operational summary metrics. */}
       <section className="mb-5 grid grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(100px,.55fr))] items-center gap-4 rounded-[13px] border border-[#ebe6dd] bg-white p-4 shadow-[0_2px_6px_rgb(0_0_0_/_4%)] max-[900px]:grid-cols-2">
         <div className="flex min-w-0 items-center gap-3 max-[500px]:col-span-2">
           <span className="grid size-14 shrink-0 place-items-center rounded-full bg-[#fff0cf] text-[16px] font-bold text-[#9a700d]">
@@ -220,6 +224,7 @@ export default function TempleProfile({ temples, setTemples }) {
           </Pill>
         </div>
       </section>
+      {/* Tab navigation switches between temple configuration panels. */}
       <div className="mb-4 flex max-w-full gap-1 overflow-x-auto rounded-[11px] border border-[#ebe6dd] bg-white p-1.5">
         {tabs.map((t) => (
           <button
@@ -232,6 +237,7 @@ export default function TempleProfile({ temples, setTemples }) {
           </button>
         ))}
       </div>
+      {/* Overview fields, trust verification, livestream, and visibility. */}
       {tab === "Operations Overview" && (
         <div className="grid grid-cols-2 items-start gap-5 max-[850px]:grid-cols-1">
           <div className="grid gap-5">
@@ -384,6 +390,7 @@ export default function TempleProfile({ temples, setTemples }) {
           </div>
         </div>
       )}
+      {/* Priest roster and team assignment controls. */}
       {tab === "Priest Team" && (
         <div className="grid grid-cols-[minmax(0,1.3fr)_minmax(260px,.7fr)] items-start gap-5 max-[800px]:grid-cols-1">
           <Panel
@@ -469,6 +476,7 @@ export default function TempleProfile({ temples, setTemples }) {
           </Panel>
         </div>
       )}
+      {/* Offline ritual and remote service configuration. */}
       {tab === "Ritual & Virtual Services" && (
         <div className="grid grid-cols-2 items-start gap-5 max-[800px]:grid-cols-1">
           <Panel
@@ -552,6 +560,7 @@ export default function TempleProfile({ temples, setTemples }) {
           </Panel>
         </div>
       )}
+      {/* Darshan stream settings and broadcast status. */}
       {tab === "Darshan & Streaming" && (
         <Panel
           title="Live Darshan Configuration"
@@ -595,6 +604,7 @@ export default function TempleProfile({ temples, setTemples }) {
           </div>
         </Panel>
       )}
+      {/* Trust review and dakshina settlement settings. */}
       {tab === "Verification & Payouts" && (
         <div className="grid grid-cols-2 items-start gap-5 max-[800px]:grid-cols-1">
           <Panel title="Trust Verification" subtitle="Legal partner onboarding">
@@ -631,6 +641,7 @@ export default function TempleProfile({ temples, setTemples }) {
           </Panel>
         </div>
       )}
+      {/* Save the current temple configuration. */}
       <div className="mt-5 flex justify-end">
         <Button onClick={save}>
           <Save size={14} /> Save Temple Configuration

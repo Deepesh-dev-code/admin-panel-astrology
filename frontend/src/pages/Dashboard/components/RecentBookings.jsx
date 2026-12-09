@@ -6,6 +6,7 @@ import SectionHeader from "../../../components/common/SectionHeader";
 function RecentBookings({ bookings }) {
   return (
     <Card className="min-h-[264px] p-4 px-[17px] max-[1100px]:p-[14px] max-[560px]:min-h-0 max-[560px]:px-[11px] max-[560px]:py-[13px]">
+      {/* Booking heading and horizontally scrollable activity table. */}
       <SectionHeader
         icon={CalendarDays}
         title="Recent Consultations & Puja Bookings"

@@ -9,11 +9,13 @@ import { initialTemples } from "./pages/Temples/data/templesData";
 import "./App.css";
 
 function App() {
+  // Shared records live here; page components own their add and update handlers.
   const [astrologers, setAstrologers] = useState(initialAstrologers);
   const [categories, setCategories] = useState(initialCategories);
   const [pandits, setPandits] = useState(initialPandits);
   const [temples, setTemples] = useState(initialTemples);
 
+  // Supply each route with only the collection and setter it needs.
   return (
     <AppRoutes
       astrologers={astrologers}

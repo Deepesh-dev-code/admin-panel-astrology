@@ -1,3 +1,4 @@
+// Seed pandit records and form choices for independent pandit management.
 export const initialPandits = [
   {
     id: "PND-1042",

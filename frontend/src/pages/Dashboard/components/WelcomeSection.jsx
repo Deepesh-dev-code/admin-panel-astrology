@@ -3,6 +3,7 @@ import { CalendarDays } from "lucide-react";
 function WelcomeSection({ date }) {
   return (
     <section className="flex min-h-16 items-center justify-between gap-5 max-[560px]:items-start max-[560px]:flex-col max-[560px]:gap-[11px]">
+      {/* Dashboard title and date details. */}
       <div className="min-w-0">
         <div className="flex items-center gap-[9px] max-[560px]:flex-wrap max-[560px]:gap-1.5">
           <h1 className="m-0 text-[24px] font-[650] tracking-[-.55px] text-[#302e2a] max-[560px]:text-[17px]">

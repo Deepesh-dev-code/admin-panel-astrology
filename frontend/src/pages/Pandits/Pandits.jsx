@@ -30,6 +30,7 @@ const format = (value) => new Intl.NumberFormat("en-IN").format(value || 0);
 
 export default function Pandits({ pandits }) {
   const navigate = useNavigate();
+  // Listing controls feed the search, status tabs, and page navigation.
   const [tab, setTab] = useState(tabs[0]);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -65,6 +66,7 @@ export default function Pandits({ pandits }) {
 
   return (
     <main className="min-h-[calc(100vh-61px)] bg-[#f8f6f2] px-[26px] pt-[24px] pb-8 max-[1100px]:px-[18px] max-[820px]:px-[17px] max-[560px]:px-3 max-[560px]:pt-4 [&_button:not(:disabled)]:cursor-pointer">
+      {/* Pandit page heading and live summary cards. */}
       <PageHeading
         title="Pandits Management"
         description="Manage verified Vedic Pandits, multi-pandit offline puja team capabilities, ritual specialties, city service zones, and duty status."
@@ -100,6 +102,7 @@ export default function Pandits({ pandits }) {
         />
       </div>
       <section className="overflow-hidden rounded-[13px] border border-[#e8e2d8] bg-white shadow-[0_2px_6px_rgb(0_0_0_/_6%)]">
+        {/* Status tabs and searchable pandit records table. */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eee9e1] px-4 py-3 max-[560px]:px-3">
           <div
             className="flex max-w-full gap-1 overflow-x-auto pb-0.5"
@@ -136,6 +139,7 @@ export default function Pandits({ pandits }) {
             />
           </label>
         </div>
+        {/* Responsive records table and page controls. */}
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1030px] table-fixed border-collapse text-left">
             <colgroup>

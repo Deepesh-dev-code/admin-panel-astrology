@@ -3,6 +3,7 @@ import { Bell, ChevronDown, Menu } from "lucide-react";
 function Header({ mobileMenuOpen, onMenuClick }) {
   return (
     <header className="sticky top-0 z-[4] flex h-[61px] items-center justify-between border-b border-[#eae6df] bg-[#fbfaf8] px-[27px] max-[820px]:h-[54px] max-[820px]:px-[17px] max-[560px]:px-3">
+      {/* Mobile navigation trigger and ecosystem label. */}
       <div className="flex items-center gap-2">
         <button
           type="button"
@@ -23,6 +24,7 @@ function Header({ mobileMenuOpen, onMenuClick }) {
           </span>
         </div>
       </div>
+      {/* Admin actions and account identity. */}
       <div className="flex items-center gap-[9px]">
         <button
           className="relative grid size-8 place-items-center rounded-full border border-[#eeeae3] bg-white text-[#504c45]"

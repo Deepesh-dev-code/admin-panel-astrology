@@ -1,3 +1,4 @@
+// Mock user rows expanded into complete profile and history records below.
 const people = [
   [
     "Rajesh Sharma",

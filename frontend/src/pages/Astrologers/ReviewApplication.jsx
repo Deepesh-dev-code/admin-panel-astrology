@@ -6,10 +6,12 @@ export default function ReviewApplication({ astrologers, setAstrologers }) {
   const { astrologerId } = useParams();
   const a = astrologers.find((x) => x.id === astrologerId);
   const nav = useNavigate();
+  // Review checklist, reviewer note, and decision-dialog state.
   const [note, setNote] = useState("");
   const [checks, setChecks] = useState([true, true, false]);
   const [dialog, setDialog] = useState("");
   if (!a) return <main className="p-8">Application not found.</main>;
+  // Apply a review decision to the shared astrologer record.
   function updateAstrologer(id, updates) {
     setAstrologers((current) =>
       current.map((astrologer) =>
@@ -17,6 +19,7 @@ export default function ReviewApplication({ astrologers, setAstrologers }) {
       ),
     );
   }
+  // Save approval status and return to the astrologer list.
   const decide = (kind) => {
     updateAstrologer(a.id, {
       application: kind,
@@ -32,6 +35,7 @@ export default function ReviewApplication({ astrologers, setAstrologers }) {
   };
   return (
     <main className="min-h-[calc(100vh-61px)] bg-[#f8f6f2] px-[26px] pt-5 pb-8 max-[820px]:px-4 max-[560px]:px-3">
+      {/* Decision actions and applicant profile summary. */}
       <PageHeading
         title="Review Astrologer Application"
         description="Verify KYC credentials, review the 30-second introduction audio, and approve profile onboarding."
@@ -83,6 +87,7 @@ export default function ReviewApplication({ astrologers, setAstrologers }) {
         </div>
       </Panel>
       <div className="grid grid-cols-2 gap-4 max-[850px]:grid-cols-1">
+        {/* Contact details, expertise, and verification documents. */}
         <Panel
           title="Personal & Expertise Profile"
           subtitle="Applicant background and verified contact details"
@@ -133,6 +138,7 @@ export default function ReviewApplication({ astrologers, setAstrologers }) {
             ● Identity background verified via DigLocker API on 15 Nov 2026
           </p>
         </Panel>
+        {/* Audio review and compliance checklist. */}
         <Panel
           title="Introduction Audio (30s Public Bio)"
           subtitle="Applicant audio pitch for seeker discovery"
@@ -198,6 +204,7 @@ export default function ReviewApplication({ astrologers, setAstrologers }) {
           </div>
         </Panel>
       </div>
+      {/* Internal verification checklist and feedback note. */}
       <Panel
         className="mt-4"
         title="Admin Verification Notes & Onboarding Checklist"
@@ -235,6 +242,7 @@ export default function ReviewApplication({ astrologers, setAstrologers }) {
           {note.length} / 500
         </p>
       </Panel>
+      {/* Confirmation dialog for rejection or requested changes. */}
       {dialog && (
         <div className="fixed inset-0 z-30 grid place-items-center bg-black/35 p-4">
           <section className="w-full max-w-[390px] rounded-xl bg-white p-5">

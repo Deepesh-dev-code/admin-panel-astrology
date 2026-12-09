@@ -11,8 +11,10 @@ import {
 } from "../Astrologers/components/ui";
 export default function Categories({ categories, astrologers, setCategories }) {
   const nav = useNavigate();
+  // Listing filters and category visibility updates.
   const [filter, setFilter] = useState("All Categories");
   const [query, setQuery] = useState("");
+  // Keep the shared category collection in sync with the listing toggle.
   function updateCategory(id, updates) {
     setCategories((current) =>
       current.map((category) =>
@@ -32,6 +34,7 @@ export default function Categories({ categories, astrologers, setCategories }) {
   );
   return (
     <main className="min-h-[calc(100vh-61px)] bg-[#f8f6f2] px-[26px] pt-5 pb-8 max-[820px]:px-4 max-[560px]:px-3 [&_button:not(:disabled)]:cursor-pointer [&_button]:transition-colors [&_a]:cursor-pointer">
+      {/* Category page heading and collection summary. */}
       <PageHeading
         title="Astrologer Categories"
         description="Manage consultation categories and specialties displayed across the Customer App, Astrologer App, and Website."
@@ -62,6 +65,7 @@ export default function Categories({ categories, astrologers, setCategories }) {
         />
       </div>
       <Panel className="!p-0">
+        {/* Status tabs and category search. */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eee9e1] px-4 py-3">
           <div className="flex gap-1">
             {["All Categories", "Active", "Hidden"].map((t) => (
@@ -87,6 +91,7 @@ export default function Categories({ categories, astrologers, setCategories }) {
             />
           </div>
         </div>
+        {/* Category details, assigned astrologer counts, and visibility action. */}
         <div className="overflow-x-auto">
           <table className="w-full min-w-[680px] text-left">
             <thead className="bg-[#fbfaf8] text-[10px] font-bold uppercase tracking-wide text-[#89847c]">

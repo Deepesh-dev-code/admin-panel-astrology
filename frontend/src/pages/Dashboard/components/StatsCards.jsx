@@ -16,6 +16,7 @@ const iconTones = {
 
 function StatsCards({ stats }) {
   return (
+    // Utility classes here define the responsive four-to-two-column card grid.
     <div className="grid grid-cols-4 gap-[13px] max-[820px]:grid-cols-2 max-[560px]:gap-[9px]">
       {stats.map((stat) => {
         const Icon = statIcons[stat.icon];

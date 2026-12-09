@@ -12,6 +12,7 @@ import {
 } from "./components/ui";
 export default function AddAstrologer({ categories, setAstrologers }) {
   const nav = useNavigate();
+  // Form defaults, validation feedback, and simple field updates.
   const [form, setForm] = useState({
     name: "",
     mobile: "",
@@ -34,6 +35,7 @@ export default function AddAstrologer({ categories, setAstrologers }) {
       k,
       form[k].includes(v) ? form[k].filter((x) => x !== v) : [...form[k], v],
     );
+  // Create the shared collection record with its default profile fields.
   function addAstrologer(data) {
     setAstrologers((current) => [
       {
@@ -58,6 +60,7 @@ export default function AddAstrologer({ categories, setAstrologers }) {
       ...current,
     ]);
   }
+  // Validate required contact fields, then save as draft or publish.
   const submit = (application) => {
     if (!form.name.trim() || !form.mobile.trim() || !form.email.trim()) {
       setNotice("Please complete name, mobile number and email address.");
@@ -81,6 +84,7 @@ export default function AddAstrologer({ categories, setAstrologers }) {
   };
   return (
     <main className="min-h-[calc(100vh-61px)] bg-[#f8f6f2] px-[26px] pt-5 pb-8 max-[820px]:px-4 max-[560px]:px-3">
+      {/* Form title, save actions, and validation message. */}
       <PageHeading
         title="Add New Astrologer"
         description="Register an astrologer, configure consultation expertise, upload verification documents, and publish the profile."
@@ -104,6 +108,7 @@ export default function AddAstrologer({ categories, setAstrologers }) {
       )}
       <div className="grid grid-cols-[minmax(0,1.7fr)_minmax(260px,.9fr)] items-start gap-4 max-[900px]:grid-cols-1">
         <div className="grid gap-4">
+          {/* Profile identity, consultation categories, languages, and bio. */}
           <Panel
             title="1. Basic Profile & Consultation Expertise"
             subtitle="Enter the primary bio, contact details and specialisation credentials"
@@ -222,6 +227,7 @@ export default function AddAstrologer({ categories, setAstrologers }) {
               />
             </Field>
           </Panel>
+          {/* Verification document and introduction audio upload fields. */}
           <Panel
             title="2. KYC Credentials & 30-Second Intro Audio"
             subtitle="Upload identity, qualification proof and applicant introduction"
@@ -265,6 +271,7 @@ export default function AddAstrologer({ categories, setAstrologers }) {
           </Panel>
         </div>
         <div className="grid gap-4">
+          {/* Rates and commission settings. */}
           <Panel
             title="3. Consultation Pricing & Commission"
             subtitle="Set per-minute rates and platform revenue split"
@@ -303,6 +310,7 @@ export default function AddAstrologer({ categories, setAstrologers }) {
               </Field>
             </div>
           </Panel>
+          {/* Visibility options and onboarding guidance. */}
           <Panel
             title="4. Visibility, Boost & Account Status"
             subtitle="Configure catalog visibility and discovery settings"

@@ -20,6 +20,7 @@ const tabs = [
 const fmt = (n) => new Intl.NumberFormat("en-IN").format(n || 0);
 export default function Astrologers({ astrologers }) {
   const nav = useNavigate();
+  // Listing controls and measured page size keep the table responsive.
   const [tab, setTab] = useState(tabs[0]);
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
@@ -50,6 +51,7 @@ export default function Astrologers({ astrologers }) {
     return matchesSearch && matchesTab;
   });
 
+  // Recalculate visible table rows when the panel or viewport changes size.
   useEffect(() => {
     const measure = () => {
       if (
@@ -113,6 +115,7 @@ export default function Astrologers({ astrologers }) {
           : "neutral";
   return (
     <main className="min-h-[calc(100vh-61px)] bg-[#f8f6f2] px-[26px] pt-[24px] pb-7 max-[1100px]:px-[18px] max-[820px]:px-[17px] max-[560px]:px-3 max-[560px]:pt-4 [&_button:not(:disabled)]:cursor-pointer [&_button]:transition-colors [&_a]:cursor-pointer">
+      {/* Page heading, navigation actions, and live summary cards. */}
       <PageHeading
         title="Astrologers Management"
         description="Manage astrologer profiles, categories, verification status, profile boosts, audio, and payout campaigns."
@@ -165,6 +168,7 @@ export default function Astrologers({ astrologers }) {
         ref={panel}
         className="overflow-hidden rounded-[13px] border border-[#e8e2d8] bg-white shadow-[0_2px_6px_rgb(0_0_0_/_6%)]"
       >
+        {/* Tab filters and search controls. */}
         <div
           ref={toolbar}
           className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eee9e1] px-4 py-3"
@@ -204,6 +208,7 @@ export default function Astrologers({ astrologers }) {
             />
           </div>
         </div>
+        {/* Scrollable records table and responsive pagination. */}
         <div className="overflow-x-auto">
           <table className="w-full min-w-[850px] table-fixed border-collapse text-left">
             <colgroup>

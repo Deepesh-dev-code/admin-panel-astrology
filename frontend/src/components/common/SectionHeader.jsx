@@ -1,3 +1,4 @@
+// Reusable section title with optional icon, metadata, and action.
 function SectionHeader({ icon: Icon, title, action, meta }) {
   return (
     <div className="flex min-h-[22px] items-center justify-between gap-2">

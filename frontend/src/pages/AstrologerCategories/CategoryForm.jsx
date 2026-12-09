@@ -11,6 +11,7 @@ import {
   Textarea,
   Pill,
 } from "../Astrologers/components/ui";
+// Default values used when creating a category.
 function createCategoryForm(categoryCount) {
   return {
     name: "",
@@ -32,10 +33,12 @@ export default function CategoryForm({
 }) {
   const existing = categories.find((c) => c.id === categoryId);
   const nav = useNavigate();
+  // Initialize fields from the selected category or new-category defaults.
   const [form, setForm] = useState(() =>
     existing ? { ...existing } : createCategoryForm(categories.length),
   );
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
+  // Add or update records in the shared category collection.
   function addCategory(data) {
     setCategories((current) => [
       ...current,
@@ -52,6 +55,7 @@ export default function CategoryForm({
       ),
     );
   }
+  // Require a name, save the current record, and return to the listing.
   const save = () => {
     if (!form.name.trim()) return;
     if (existing) updateCategory(existing.id, { ...form });
@@ -69,6 +73,7 @@ export default function CategoryForm({
   };
   return (
     <main className="min-h-[calc(100vh-61px)] bg-[#f8f6f2] px-[26px] pt-5 pb-8 max-[820px]:px-4 max-[560px]:px-3">
+      {/* Form heading, cancel action, and save/publish action. */}
       <PageHeading
         title={
           existing ? "Edit Astrologer Category" : "Add New Astrologer Category"
@@ -88,6 +93,7 @@ export default function CategoryForm({
         }
       />
       <div className="grid grid-cols-[minmax(0,1.6fr)_minmax(250px,.8fr)] items-start gap-4 max-[850px]:grid-cols-1">
+        {/* Category identity, description, icon, and display priority. */}
         <Panel
           title="1. Basic Category Information"
           subtitle="Define how this consultation category appears"
@@ -160,6 +166,7 @@ export default function CategoryForm({
           </div>
         </Panel>
         <div className="grid gap-4">
+          {/* Distribution toggles and live app preview. */}
           <Panel
             title="2. Visibility & Distribution"
             subtitle="Control visibility across platforms"

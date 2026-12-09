@@ -178,6 +178,7 @@ function getHistory(user) {
   };
 }
 
+// Read-only value card used in the user profile and chart dialogs.
 function Field({ label, children }) {
   return (
     <div className="min-w-0 rounded-[12px] border border-[#eee9e1] bg-[#faf9f6] p-[14px] max-[560px]:p-3">
@@ -196,6 +197,7 @@ function UserProfile() {
   const sourceUser = usersData.find(
     (item) => item.id.replace(/^#/, "") === userId,
   );
+  // Profile edits, selected history, and modal form values.
   const [profileChanges, setProfileChanges] = useState({});
   const profile = profileChanges[userId] ?? sourceUser;
   const [activeTab, setActiveTab] = useState(historyTabs[0]);
@@ -207,6 +209,7 @@ function UserProfile() {
 
   const history = profile ? getHistory(profile) : null;
 
+  // Apply local profile changes so all visible details stay in sync.
   function updateProfile(updates) {
     if (!profile) return;
     const next = { ...profile, ...updates };
@@ -248,6 +251,7 @@ function UserProfile() {
     Number(walletAmount) > 0 &&
     (walletMode !== "Debit" || Number(walletAmount) <= profile.wallet);
 
+  // Save contact edits after the form's required-field checks.
   function saveContact(event) {
     event.preventDefault();
     updateProfile(contactDraft);
@@ -255,6 +259,7 @@ function UserProfile() {
     setContactDraft(null);
   }
 
+  // Apply a validated wallet adjustment and prepend its ledger entry.
   function applyWallet(event) {
     event.preventDefault();
     if (!canApplyWallet) return;
@@ -277,6 +282,7 @@ function UserProfile() {
     setDialog(null);
   }
 
+  // Confirm the selected active/suspended account status.
   function confirmStatusChange() {
     updateProfile({
       status: profile.status === "Active" ? "Suspended" : "Active",
@@ -286,6 +292,7 @@ function UserProfile() {
 
   return (
     <main className="flex min-h-[calc(100vh-61px)] flex-col gap-[18px] bg-[#f8f5ef] px-[26px] pt-[25px] pb-8 min-[1500px]:gap-5 min-[1500px]:px-8 min-[1500px]:pt-[30px] max-[1100px]:px-[18px] max-[820px]:min-h-[calc(100vh-54px)] max-[820px]:px-[17px] max-[820px]:pt-[21px] max-[560px]:gap-[13px] max-[560px]:px-3 max-[560px]:pt-[18px]">
+      {/* User header and account-level actions. */}
       <Link
         to="/users"
         className="inline-flex w-fit items-center gap-2 text-[13px] font-semibold text-[#77736c] transition-colors hover:text-[#292722]"
@@ -334,6 +341,7 @@ function UserProfile() {
         </div>
       </section>
 
+      {/* User identity, account status, and activity totals. */}
       <Card className="grid grid-cols-6 items-center gap-5 p-6 max-[1100px]:grid-cols-2 max-[560px]:grid-cols-1 max-[560px]:gap-4 max-[560px]:p-4">
         <div className="col-span-2 flex min-w-0 items-center gap-4 max-[1100px]:col-span-1">
           <span className="grid size-[72px] shrink-0 place-items-center rounded-[17px] border border-[#f5d993] bg-[#fff7e8] text-[24px] font-bold text-[#a16c04] shadow-sm max-[560px]:size-[58px] max-[560px]:text-xl">
@@ -387,6 +395,7 @@ function UserProfile() {
         </div>
       </Card>
 
+      {/* Contact details and birth chart information. */}
       <div className="grid grid-cols-2 items-stretch gap-4 max-[960px]:grid-cols-1">
         <Card className="p-5 max-[560px]:p-4">
           <div className="flex items-center justify-between gap-3 border-b border-[#eee9e1] pb-4">
@@ -473,6 +482,7 @@ function UserProfile() {
         </Card>
       </div>
 
+      {/* Filterable service, transaction, and wallet history table. */}
       <Card className="overflow-hidden p-5 max-[560px]:p-3">
         <div className="flex items-center justify-between gap-4 max-[960px]:flex-col max-[960px]:items-start">
           <div>
@@ -574,6 +584,7 @@ function UserProfile() {
         </div>
       </Card>
 
+      {/* Contact editor, wallet adjustment, status, and chart dialogs. */}
       {dialog && (
         <div
           className="fixed inset-0 z-30 flex items-center justify-center bg-black/35 p-4"

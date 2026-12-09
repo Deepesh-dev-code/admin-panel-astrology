@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import Card from "../../../components/common/Card";
 import SectionHeader from "../../../components/common/SectionHeader";
 
+// Build a smoothed SVG path through the selected period's revenue points.
 function createCurve(points) {
   return points.reduce((path, point, index) => {
     if (index === 0) return `M ${point.x} ${point.y}`;
@@ -13,6 +14,7 @@ function createCurve(points) {
 }
 
 function RevenueChart({ revenue }) {
+  // The range toggle selects which already-supplied data series is charted.
   const [range, setRange] = useState("7 Days");
   const data = range === "7 Days" ? revenue.weekly : revenue.monthly;
   const points = data.map((item, index) => ({
@@ -25,6 +27,7 @@ function RevenueChart({ revenue }) {
 
   return (
     <Card className="min-h-[292px] p-4 px-[17px] min-[1500px]:min-h-[320px] max-[1100px]:p-[14px] max-[560px]:min-h-0 max-[560px]:px-[11px] max-[560px]:py-[13px]">
+      {/* Chart title, range controls, and responsive SVG plot. */}
       <SectionHeader
         icon={ArrowUpRight}
         title="Platform Activity & Revenue"

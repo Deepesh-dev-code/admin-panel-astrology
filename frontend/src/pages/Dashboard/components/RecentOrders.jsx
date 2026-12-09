@@ -6,6 +6,7 @@ import SectionHeader from "../../../components/common/SectionHeader";
 function RecentOrders({ orders }) {
   return (
     <Card className="min-h-[225px] p-4 px-[17px] max-[1100px]:p-[14px] max-[560px]:min-h-0 max-[560px]:px-[11px] max-[560px]:py-[13px]">
+      {/* Order heading and horizontally scrollable order table. */}
       <SectionHeader
         icon={ShoppingBag}
         title="Recent Store & Prasad Orders"

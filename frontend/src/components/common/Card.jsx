@@ -1,3 +1,4 @@
+// Shared white panel surface; callers add layout utilities through className.
 function Card({ children, className = "" }) {
   return (
     <section

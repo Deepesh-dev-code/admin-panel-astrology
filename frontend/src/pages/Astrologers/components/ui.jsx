@@ -1,6 +1,7 @@
 import { ArrowLeft, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { Link } from "react-router-dom";
 
+// Shared page title, description, back link, and action layout.
 export function PageHeading({ title, description, back, actions }) {
   return (
     <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
@@ -32,6 +33,7 @@ export function PageHeading({ title, description, back, actions }) {
   );
 }
 
+// Shared button variants used across astrologer and category pages.
 export function Button({ children, variant = "primary", ...props }) {
   const styles = {
     primary: "border-[#f0ad20] bg-[#f3ad1d] text-[#21190a] hover:bg-[#e8a00c]",
@@ -49,6 +51,7 @@ export function Button({ children, variant = "primary", ...props }) {
   );
 }
 
+// Form and profile panel with a consistent optional heading.
 export function Panel({ title, subtitle, action, children, className = "" }) {
   return (
     <section
@@ -70,6 +73,7 @@ export function Panel({ title, subtitle, action, children, className = "" }) {
   );
 }
 
+// Small status indicator with reusable color tones.
 export function Pill({ children, tone = "neutral" }) {
   const colors = {
     green: "bg-[#e8f6ed] text-[#168148]",
@@ -88,6 +92,7 @@ export function Pill({ children, tone = "neutral" }) {
   );
 }
 
+// Summary metric card with an icon and tone.
 export function Stat({ label, value, icon: Icon, tone = "amber" }) {
   const colors = {
     amber: "bg-[#fff5e2] text-[#eda314]",
@@ -114,6 +119,7 @@ export function Stat({ label, value, icon: Icon, tone = "amber" }) {
   );
 }
 
+// Controlled search input shared by listing pages.
 export function SearchBox({ value, onChange, placeholder = "Search..." }) {
   return (
     <label className="flex min-w-0 items-center gap-2 rounded-[11px] border border-[#e8e2d8] bg-[#faf9f6] px-3 py-[10px] text-[#8a857c] transition-colors focus-within:border-[#e5ad2b] focus-within:ring-2 focus-within:ring-[#f3ad1d]/20">
@@ -128,6 +134,7 @@ export function SearchBox({ value, onChange, placeholder = "Search..." }) {
   );
 }
 
+// Label wrapper for form controls and optional helper text.
 export function Field({ label, children, hint }) {
   return (
     <label className="grid min-w-0 gap-1.5 text-[10px] font-semibold text-[#6d685f]">
@@ -140,6 +147,7 @@ export function Field({ label, children, hint }) {
   );
 }
 
+// Shared input styling for the admin forms.
 export function Input({ className = "", ...props }) {
   return (
     <input
@@ -149,6 +157,7 @@ export function Input({ className = "", ...props }) {
   );
 }
 
+// Shared select styling for the admin forms.
 export function Select({ children, ...props }) {
   return (
     <select
@@ -160,6 +169,7 @@ export function Select({ children, ...props }) {
   );
 }
 
+// Shared multiline input styling for the admin forms.
 export function Textarea(props) {
   return (
     <textarea
@@ -169,6 +179,7 @@ export function Textarea(props) {
   );
 }
 
+// Compact previous, numbered, and next page controls.
 export function Pager({ page, total, onChange }) {
   return (
     <div className="flex items-center justify-between gap-2 border-t border-[#eee9e1] px-4 py-3 max-[560px]:flex-col max-[560px]:items-start">

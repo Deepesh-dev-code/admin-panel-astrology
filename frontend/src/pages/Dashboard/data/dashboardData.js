@@ -1,3 +1,4 @@
+// Mock dashboard totals and recent activity rendered by Dashboard.jsx.
 export const dashboardData = {
   date: "16 Nov 2026",
   stats: [

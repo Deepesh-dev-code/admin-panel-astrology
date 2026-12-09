@@ -37,9 +37,11 @@ const seed = [
 ];
 export default function TempleCategories() {
   const navigate = useNavigate();
+  // Category examples and local create-form values.
   const [categories, setCategories] = useState(seed);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
+  // Add a named category and clear the entry fields.
   const add = () => {
     if (!name.trim()) return;
     setCategories((p) => [
@@ -51,6 +53,7 @@ export default function TempleCategories() {
   };
   return (
     <main className="min-h-[calc(100vh-61px)] bg-[#f8f6f2] px-[26px] pt-[24px] pb-8 max-[820px]:px-4 [&_button:not(:disabled)]:cursor-pointer [&_button:not(:disabled)]:transition-colors [&_button:not(:disabled):hover]:brightness-[.98] [&_button:not(:disabled):focus-visible]:outline-none [&_button:not(:disabled):focus-visible]:ring-2 [&_button:not(:disabled):focus-visible]:ring-[#f0ad20] [&_button:not(:disabled):focus-visible]:ring-offset-2 [&_button:disabled]:cursor-not-allowed [&_select]:cursor-pointer [&_select:disabled]:cursor-not-allowed [&_select:focus-visible]:outline-none [&_select:focus-visible]:ring-2 [&_select:focus-visible]:ring-[#f0ad20] [&_select:focus-visible]:ring-offset-2">
+      {/* Category page navigation, heading, and summary metrics. */}
       <button
         type="button"
         onClick={() => navigate("/temples")}
@@ -101,6 +104,7 @@ export default function TempleCategories() {
         title="Discovery Categories"
         subtitle="Manage customer-facing temple discovery filters"
       >
+        {/* Existing categories and their visibility controls. */}
         <div className="grid gap-2">
           {categories.map((c, i) => (
             <div
@@ -148,6 +152,7 @@ export default function TempleCategories() {
         subtitle="Create a category for the Temple discovery experience"
         className="mt-5"
       >
+        {/* New category fields and save action. */}
         <div className="grid grid-cols-2 gap-3 max-[560px]:grid-cols-1">
           <Field label="Category Name">
             <Input

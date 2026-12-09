@@ -7,6 +7,7 @@ const approvalIcons = { id: BadgeCheck, mic: Mic, tag: Tag, help: CircleHelp };
 function PendingApprovals({ approvals }) {
   return (
     <Card className="min-h-[292px] p-4 px-[17px] min-[1500px]:min-h-[320px] max-[1100px]:p-[14px] max-[560px]:min-h-0 max-[560px]:px-[11px] max-[560px]:py-[13px]">
+      {/* Approval heading followed by the review queue. */}
       <SectionHeader
         icon={BadgeCheck}
         title="Pending Approvals & Reviews"

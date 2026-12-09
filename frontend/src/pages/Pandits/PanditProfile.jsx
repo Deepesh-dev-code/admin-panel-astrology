@@ -94,11 +94,13 @@ export default function PanditProfile({ pandits, setPandits }) {
   const { panditId } = useParams();
   const navigate = useNavigate();
   const pandit = pandits.find((item) => item.id === panditId);
+  // Local profile tab, availability dispatch, and feedback state.
   const [tab, setTab] = useState("Recent Pujas");
   const [dispatchOpen, setDispatchOpen] = useState(false);
   const [dispatchMode, setDispatchMode] = useState("Home Visit Puja");
   const [dispatchDate, setDispatchDate] = useState("2026-12-10");
   const [notice, setNotice] = useState("");
+  // Persist field changes to the independent pandit collection.
   function updatePandit(id, updates) {
     setPandits((current) =>
       current.map((pandit) =>
@@ -127,6 +129,7 @@ export default function PanditProfile({ pandits, setPandits }) {
 
   return (
     <main className="min-h-[calc(100vh-61px)] bg-[#faf9f6] px-[26px] pb-7 pt-[18px] max-[1100px]:px-[18px] max-[560px]:px-3 max-[560px]:pt-3">
+      {/* Profile heading, availability actions, and notification message. */}
       <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <Link
@@ -188,6 +191,7 @@ export default function PanditProfile({ pandits, setPandits }) {
         </div>
       )}
 
+      {/* Profile identity and operational summary metrics. */}
       <section className="mb-4 flex flex-wrap items-center justify-between gap-5 rounded-[12px] border border-[#eeeae2] bg-white px-5 py-4 shadow-[0_2px_6px_rgb(0_0_0_/_3%)] max-[600px]:px-3">
         <div className="flex min-w-[250px] flex-1 items-center gap-3">
           <span className="grid size-[54px] shrink-0 place-items-center rounded-full bg-[#fff0cf] text-[17px] font-bold text-[#33230b]">
@@ -265,6 +269,7 @@ export default function PanditProfile({ pandits, setPandits }) {
 
       <div className="grid grid-cols-2 items-start gap-4 max-[900px]:grid-cols-1">
         <div className="grid min-w-0 gap-4">
+          {/* Credentials, ritual experience, and payout configuration. */}
           <Panel
             title="▣  Profile, Rituals & KYC Documents"
             subtitle="Read-only verified profile information and approved credentials"
@@ -420,6 +425,7 @@ export default function PanditProfile({ pandits, setPandits }) {
         </div>
 
         <div className="grid min-w-0 gap-4">
+          {/* Dispatch availability and discovery visibility controls. */}
           <Panel
             title="▣  Dispatch & Availability Status"
             subtitle="Manage real-time service availability"
@@ -561,6 +567,7 @@ export default function PanditProfile({ pandits, setPandits }) {
         </div>
       </div>
 
+      {/* Assigned puja ledger and payout history. */}
       <Panel
         title="♧  Assigned Pujas, Multi-Pandit Dispatch Ledger & Payouts"
         subtitle={`Recent fulfilment history and dakshina settlement for ${pandit.name}`}
@@ -672,6 +679,7 @@ export default function PanditProfile({ pandits, setPandits }) {
         </div>
       </Panel>
 
+      {/* Dispatch assignment dialog and scheduling fields. */}
       {dispatchOpen && (
         <div
           className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4"

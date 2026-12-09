@@ -1,3 +1,4 @@
+// Seed collections shared by astrologer and category management pages.
 export const initialCategories = [
   {
     id: "CAT-VED-01",

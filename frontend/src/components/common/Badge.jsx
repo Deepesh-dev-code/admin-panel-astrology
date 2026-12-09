@@ -1,3 +1,4 @@
+// Compact status label; the tone map supplies its Tailwind color pair.
 function Badge({ children, tone = "neutral", compact = false }) {
   const tones = {
     green: "bg-[#e8f6ed] text-[#13803b]",

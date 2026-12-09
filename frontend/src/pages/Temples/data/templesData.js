@@ -1,3 +1,4 @@
+// Seed temple partners used by the independent temple collection.
 export const initialTemples = [
   {
     id: "TMP-301",

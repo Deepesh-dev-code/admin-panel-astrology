@@ -127,6 +127,7 @@ function UploadTile({
 
 export default function AddPandit({ setPandits }) {
   const navigate = useNavigate();
+  // New-pandit fields, upload selections, and validation feedback.
   const [form, setForm] = useState(initialForm);
   const [photo, setPhoto] = useState(null);
   const [identity, setIdentity] = useState(null);
@@ -149,10 +150,12 @@ export default function AddPandit({ setPandits }) {
       };
     });
 
+  // Add a new record to the independent pandit collection.
   function addPandit(pandit) {
     setPandits((current) => [pandit, ...current]);
   }
 
+  // Validate required identity fields and save the draft or published record.
   const submit = (status) => {
     if (!form.name.trim() || !form.mobile.trim() || !form.city.trim()) {
       setNotice(
@@ -220,6 +223,7 @@ export default function AddPandit({ setPandits }) {
 
   return (
     <main className="min-h-[calc(100vh-61px)] bg-[#faf9f6] px-[26px] pb-8 pt-[18px] max-[1100px]:px-[18px] max-[560px]:px-3 max-[560px]:pt-3 [&_textarea]:block [&_textarea]:w-full [&_textarea]:min-h-[92px] [&_textarea]:box-border [&_textarea]:text-[13px]">
+      {/* Page title, save actions, and required-field notice. */}
       <header className="mb-5 flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <Link
@@ -260,6 +264,7 @@ export default function AddPandit({ setPandits }) {
 
       <div className="grid grid-cols-[minmax(0,2.05fr)_minmax(270px,.95fr)] items-start gap-6 max-[950px]:grid-cols-1 max-[560px]:gap-4">
         <div className="grid min-w-0 gap-6 max-[560px]:gap-4">
+          {/* Personal profile, ritual expertise, languages, and bio. */}
           <SectionCard
             eyebrow="STEP 01 / CORE IDENTIFICATION"
             title="1. Basic Profile & Ritual Specialties"
@@ -455,6 +460,7 @@ export default function AddPandit({ setPandits }) {
             </div>
           </SectionCard>
 
+          {/* Identity and Vedic qualification uploads. */}
           <SectionCard
             eyebrow="STEP 02 / AUTHENTICITY VERIFICATION"
             title="2. KYC Credentials & Gurukul Certificates"
@@ -484,6 +490,7 @@ export default function AddPandit({ setPandits }) {
         </div>
 
         <div className="min-w-0">
+          {/* Team capability, service modes, and commission split. */}
           <SectionCard
             eyebrow="STEP 03 / OPERATIONS"
             title="3. Team & Service Modes"

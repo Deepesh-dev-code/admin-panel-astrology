@@ -4,10 +4,12 @@ import { Outlet } from "react-router-dom";
 import { useState } from "react";
 
 function AdminLayout({ children }) {
+  // Controls the responsive navigation drawer on smaller screens.
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-[#f8f6f2]">
+      {/* Backdrop closes the mobile drawer when tapped. */}
       {mobileMenuOpen && (
         <button
           type="button"
@@ -20,6 +22,7 @@ function AdminLayout({ children }) {
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
       />
+      {/* Responsive page column with persistent header and routed content. */}
       <div className="min-h-screen ml-[286px] max-[1100px]:ml-[245px] max-[820px]:ml-0">
         <Header
           mobileMenuOpen={mobileMenuOpen}

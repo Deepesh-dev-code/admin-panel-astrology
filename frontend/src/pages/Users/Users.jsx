@@ -63,6 +63,7 @@ const csvFields = [
   "status",
 ];
 
+// Convert a user's name to the initials used in the avatar.
 function initials(name) {
   return name
     .split(/\s+/)
@@ -73,6 +74,7 @@ function initials(name) {
 }
 
 function Users() {
+  // List filters, search text, and viewport-measured page size.
   const [statusFilter, setStatusFilter] = useState("All Users");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
@@ -98,6 +100,7 @@ function Users() {
   });
 
   useEffect(() => {
+    // Fit as many complete user rows as the current viewport allows.
     const recalculatePageSize = () => {
       const panel = pageRef.current;
       const toolbar = toolbarRef.current;
@@ -161,6 +164,7 @@ function Users() {
   const firstShown = filteredUsers.length ? startIndex + 1 : 0;
   const lastShown = Math.min(startIndex + pageSize, filteredUsers.length);
 
+  // Download the currently filtered user records as CSV.
   function exportCsv() {
     const escapeCsv = (value) => `"${String(value).replaceAll('"', '""')}"`;
     const rows = [
@@ -189,6 +193,7 @@ function Users() {
 
   return (
     <main className="flex min-h-[calc(100vh-61px)] flex-col gap-[18px] bg-[#f8f6f2] px-[26px] pt-[25px] pb-[28px] min-[1500px]:gap-5 min-[1500px]:px-8 min-[1500px]:pt-[30px] max-[1100px]:px-[18px] max-[820px]:min-h-[calc(100vh-54px)] max-[820px]:px-[17px] max-[820px]:pt-[21px] max-[560px]:gap-[13px] max-[560px]:px-3 max-[560px]:pt-[18px]">
+      {/* Users heading and current date details. */}
       <section className="flex min-h-16 items-center justify-between gap-5 max-[820px]:items-start max-[560px]:flex-col max-[560px]:gap-2">
         <div className="min-w-0">
           <div className="flex items-center gap-[9px] max-[560px]:flex-wrap">
@@ -216,6 +221,7 @@ function Users() {
         </div>
       </section>
 
+      {/* Responsive user statistics cards. */}
       <section
         className="grid grid-cols-4 gap-[13px] max-[820px]:grid-cols-2 max-[560px]:gap-[9px]"
         aria-label="User statistics"
@@ -246,6 +252,7 @@ function Users() {
         ref={pageRef}
         className="overflow-hidden rounded-[14px] border border-[#e8e2d8] bg-white shadow-[0_2px_6px_rgb(0_0_0_/_7%)]"
       >
+        {/* Status tabs, search field, and CSV export action. */}
         <div
           ref={toolbarRef}
           className="flex min-h-[68px] items-center justify-between gap-4 border-b border-[#eee9e1] px-5 py-3 max-[820px]:flex-wrap max-[820px]:gap-3 max-[560px]:px-3"
@@ -298,6 +305,7 @@ function Users() {
           </div>
         </div>
 
+        {/* Scrollable user records and profile navigation. */}
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] table-fixed border-collapse text-left">
             <colgroup>
@@ -402,6 +410,7 @@ function Users() {
           </table>
         </div>
 
+        {/* Result range and user list pagination. */}
         <div
           ref={footerRef}
           className="flex min-h-[58px] items-center justify-between gap-3 border-t border-[#eee9e1] px-5 py-3 max-[560px]:flex-col max-[560px]:items-start max-[560px]:px-3"
