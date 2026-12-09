@@ -25,7 +25,10 @@ import Temples from "../pages/Temples/Temples";
 import AddTemple from "../pages/Temples/AddTemple";
 import TempleProfile from "../pages/Temples/TempleProfile";
 
-// Reuse the category form for add and edit URLs by forwarding the route ID.
+// Puja & rituals
+import Puja from "../pages/Puja/Puja";
+import AddPuja from "../pages/Puja/AddPuja";
+
 function CategoryFormRoute(props) {
   const { categoryId } = useParams();
   return (
@@ -46,18 +49,17 @@ function AppRoutes({
   setPandits,
   temples,
   setTemples,
+  pujas,
+  setPujas,
 }) {
   return (
     <Routes>
-      {/* Keep all admin pages inside the shared shell and preserve their URLs. */}
         <Route element={<AdminLayout />}>
-          {/* Dashboard and user pages */}
           <Route index element={<Dashboard />} />
 
           <Route path="users" element={<Users />} />
           <Route path="users/:userId" element={<UserProfile />} />
 
-          {/* Astrologer profiles and application review */}
           <Route
             path="astrologers"
             element={<Astrologers astrologers={astrologers} />}
@@ -91,7 +93,6 @@ function AppRoutes({
             }
           />
 
-          {/* Categories share the same state as astrologer profiles. */}
           <Route
             path="astrologer-categories"
             element={
@@ -121,7 +122,6 @@ function AppRoutes({
             }
           />
 
-          {/* Pandit records are managed independently. */}
           <Route
             path="pandits"
             element={<Pandits pandits={pandits} />}
@@ -140,7 +140,6 @@ function AppRoutes({
             }
           />
 
-          {/* Temple records are managed independently. */}
           <Route
             path="temples"
             element={<Temples temples={temples} />}
@@ -158,6 +157,8 @@ function AppRoutes({
               />
             }
           />
+          <Route path="puja" element={<Puja pujas={pujas} />} />
+          <Route path="puja/new" element={<AddPuja setPujas={setPujas} />} />
           <Route path="*" element={<Dashboard />} />
         </Route>
     </Routes>

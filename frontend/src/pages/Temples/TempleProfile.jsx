@@ -642,11 +642,6 @@ export default function TempleProfile({ temples, setTemples }) {
         </div>
       )}
       {/* Save the current temple configuration. */}
-      <div className="mt-5 flex justify-end">
-        <Button onClick={save}>
-          <Save size={14} /> Save Temple Configuration
-        </Button>
-      </div>
     </main>
   );
 }

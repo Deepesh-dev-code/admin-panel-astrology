@@ -103,7 +103,7 @@ export function Stat({ label, value, icon: Icon, tone = "amber" }) {
   return (
     <div className="flex min-h-[90px] items-center justify-between gap-2 rounded-[12px] border border-[#ebe6dd] bg-white px-4 py-[15px] shadow-[0_2px_6px_rgb(0_0_0_/_5%)]">
       <div className="min-w-0">
-        <p className="mb-2 text-[9px] font-bold leading-[1.5] text-[#88837a] uppercase">
+        <p className="mb-2 text-[13px] font-bold leading-[1.5] text-[#88837a] uppercase">
           {label}
         </p>
         <strong className="text-[21px] font-[650] tracking-[-.45px] text-[#282724]">

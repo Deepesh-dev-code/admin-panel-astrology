@@ -37,17 +37,25 @@ export default function AddAstrologer({ categories, setAstrologers }) {
     );
   // Create the shared collection record with its default profile fields.
   function addAstrologer(data) {
-    setAstrologers((current) => [
-      {
+    setAstrologers((current) => {
+      // Keep the collection and optional list fields safe for the listing UI.
+      const existing = Array.isArray(current) ? current : [];
+      const newAstrologer = {
         ...data,
-        id: `AST-${2100 + current.length}`,
+        id: `AST-${2100 + existing.length}`,
         avatar: (data.name || "NA")
-          .split(/\s+/)
+          .trim()
+          .split(/\\s+/)
+          .filter(Boolean)
           .slice(0, 2)
           .map((part) => part[0])
           .join("")
           .toUpperCase(),
-        status: "Offline",
+        // The listing can safely call .includes() on these fields.
+        languages: Array.isArray(data.languages) ? data.languages : [],
+        categories: Array.isArray(data.categories) ? data.categories : [],
+        boost: Array.isArray(data.boost) ? data.boost : [],
+        status: data.status || "Offline",
         application: data.application || "Approved",
         rating: 0,
         reviews: 0,
@@ -56,9 +64,10 @@ export default function AddAstrologer({ categories, setAstrologers }) {
         joined: "Today",
         kyc: "Pending",
         intro: "Pending Review",
-      },
-      ...current,
-    ]);
+      };
+
+      return [newAstrologer, ...existing];
+    });
   }
   // Validate required contact fields, then save as draft or publish.
   const submit = (application) => {
