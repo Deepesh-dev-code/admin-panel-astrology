@@ -169,11 +169,7 @@ export default function PanditProfile({ pandits, setPandits }) {
           >
             {pandit.availability ? "Suspend" : "Reactivate"}
           </Button>
-          <Button
-            onClick={() =>
-              setNotice("Pandit profile changes saved in this preview session.")
-            }
-          >
+          <Button disabled title="Editing is not available yet">
             <Check size={13} /> Save Changes
           </Button>
         </div>

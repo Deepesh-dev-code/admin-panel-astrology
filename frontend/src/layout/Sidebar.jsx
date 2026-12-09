@@ -31,7 +31,7 @@ import {
   BadgeCheck,
   X,
 } from "lucide-react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 
 // Sidebar groups define labels, icons, and the existing navigable destinations.
 const groups = [
@@ -106,6 +106,8 @@ const groups = [
 ];
 
 function Sidebar({ isOpen, onClose }) {
+  const { pathname } = useLocation();
+  // Keep the Astrologers navigation item active across its category management routes.
   // Drawer visibility changes only at the mobile breakpoint.
   const drawerState = isOpen
     ? "max-[820px]:translate-x-0 max-[820px]:visible"
@@ -156,9 +158,20 @@ function Sidebar({ isOpen, onClose }) {
             {group.items.map(({ label, icon: Icon, to }) =>
               to ? (
                 <NavLink
-                  className={({ isActive }) =>
-                    `flex min-h-[39px] items-center gap-[14px] rounded-[13px] px-[14px] text-[14px] text-[#77736c] no-underline transition-colors duration-150 hover:bg-[#f7f5f0] hover:text-[#292722]${isActive ? " bg-[#f3ad1d] font-semibold text-[#17140e] hover:bg-[#f3ad1d] hover:text-[#17140e]" : ""}`
-                  }
+                  className={({ isActive }) => {
+                    const sectionActive =
+                      isActive ||
+                      (to === "/astrologers" &&
+                        pathname.startsWith("/astrologer-categories"));
+
+                    const baseClasses =
+                      "flex min-h-[39px] items-center gap-[14px] rounded-[13px] px-[14px] text-[14px] no-underline transition-colors duration-150";
+
+                    // Active items retain their yellow background even while hovered.
+                    return sectionActive
+                      ? `${baseClasses} bg-[#f3ad1d] font-semibold text-[#17140e] hover:bg-[#f3ad1d] hover:text-[#17140e]`
+                      : `${baseClasses} text-[#77736c] hover:bg-[#f7f5f0] hover:text-[#292722]`;
+                  }}
                   to={to}
                   key={label}
                   end={to === "/"}
