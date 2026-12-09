@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Check, FileText, Play, X } from "lucide-react";
 import { Button, PageHeading, Panel, Pill } from "./components/ui";
-export default function ReviewApplication({ astrologers, updateAstrologer }) {
+export default function ReviewApplication({ astrologers, setAstrologers }) {
   const { astrologerId } = useParams();
   const a = astrologers.find((x) => x.id === astrologerId);
   const nav = useNavigate();
@@ -10,6 +10,13 @@ export default function ReviewApplication({ astrologers, updateAstrologer }) {
   const [checks, setChecks] = useState([true, true, false]);
   const [dialog, setDialog] = useState("");
   if (!a) return <main className="p-8">Application not found.</main>;
+  function updateAstrologer(id, updates) {
+    setAstrologers((current) =>
+      current.map((astrologer) =>
+        astrologer.id === id ? { ...astrologer, ...updates } : astrologer,
+      ),
+    );
+  }
   const decide = (kind) => {
     updateAstrologer(a.id, {
       application: kind,

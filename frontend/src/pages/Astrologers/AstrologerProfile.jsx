@@ -154,7 +154,7 @@ function InlinePillField({ value, onChange, tone, options }) {
 export default function AstrologerProfile({
   astrologers,
   categories,
-  updateAstrologer,
+  setAstrologers,
 }) {
   const { astrologerId } = useParams();
   const a = astrologers.find((x) => x.id === astrologerId);
@@ -176,6 +176,13 @@ export default function AstrologerProfile({
     setDraft((current) => ({ ...current, [key]: value }));
     setSaved(false);
   };
+  function updateAstrologer(id, updates) {
+    setAstrologers((current) =>
+      current.map((astrologer) =>
+        astrologer.id === id ? { ...astrologer, ...updates } : astrologer,
+      ),
+    );
+  }
   const toggle = () => {
     updateAstrologer(a.id, {
       status: a.status === "Suspended" ? "Offline" : "Suspended",

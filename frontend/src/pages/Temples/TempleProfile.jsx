@@ -66,14 +66,21 @@ function Metric({ label, value, icon: Icon, tone = "amber" }) {
     </div>
   );
 }
-export default function TempleProfile({ temples, updateTemple }) {
-  const { id } = useParams();
+export default function TempleProfile({ temples, setTemples }) {
+  const { templeId } = useParams();
   const navigate = useNavigate();
-  const temple = temples.find((t) => t.id === id) || temples[0];
+  const temple = temples.find((t) => t.id === templeId) || temples[0];
   const [tab, setTab] = useState("Operations Overview");
   const [form, setForm] = useState({ ...temple });
   const [notice, setNotice] = useState("");
   const set = (k, v) => setForm((p) => ({ ...p, [k]: v }));
+  function updateTemple(id, updates) {
+    setTemples((current) =>
+      current.map((temple) =>
+        temple.id === id ? { ...temple, ...updates } : temple,
+      ),
+    );
+  }
   const tabs = [
     "Operations Overview",
     "Priest Team",
@@ -100,7 +107,7 @@ export default function TempleProfile({ temples, updateTemple }) {
     }),
   );
   const save = () => {
-    updateTemple(id, form);
+    updateTemple(templeId, form);
     setNotice("Temple configuration saved successfully.");
     setTimeout(() => setNotice(""), 2600);
   };

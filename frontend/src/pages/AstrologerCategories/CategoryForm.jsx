@@ -28,8 +28,7 @@ function createCategoryForm(categoryCount) {
 export default function CategoryForm({
   categoryId,
   categories,
-  addCategory,
-  updateCategory,
+  setCategories,
 }) {
   const existing = categories.find((c) => c.id === categoryId);
   const nav = useNavigate();
@@ -37,6 +36,22 @@ export default function CategoryForm({
     existing ? { ...existing } : createCategoryForm(categories.length),
   );
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
+  function addCategory(data) {
+    setCategories((current) => [
+      ...current,
+      {
+        ...data,
+        id: `CAT-NEW-${String(current.length + 1).padStart(2, "0")}`,
+      },
+    ]);
+  }
+  function updateCategory(id, updates) {
+    setCategories((current) =>
+      current.map((category) =>
+        category.id === id ? { ...category, ...updates } : category,
+      ),
+    );
+  }
   const save = () => {
     if (!form.name.trim()) return;
     if (existing) updateCategory(existing.id, { ...form });

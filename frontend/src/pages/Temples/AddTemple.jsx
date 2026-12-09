@@ -60,7 +60,7 @@ function Section({
             {description}
           </p>
         </div>
-        <Icon size={19} className="mt-1 shrink-0 text-[#9b927f]" />
+        <Icon size={24} className="mt-1 shrink-0 text-[#9b927f]" />
       </div>
       {children}
     </Panel>
@@ -93,7 +93,7 @@ function Toggle({ checked, onChange, label, description }) {
     </label>
   );
 }
-export default function AddTemple({ addTemple }) {
+export default function AddTemple({ setTemples }) {
   const navigate = useNavigate();
   const [form, setForm] = useState({
     name: "",
@@ -127,6 +127,23 @@ export default function AddTemple({ addTemple }) {
         ? form.rituals.filter((x) => x !== r)
         : [...form.rituals, r],
     );
+  function addTemple(temple) {
+    setTemples((current) => [
+      ...current,
+      {
+        ...temple,
+        id: `TMP-${301 + current.length}`,
+        initials: temple.name
+          .split(/\s+/)
+          .slice(0, 2)
+          .map((part) => part[0])
+          .join("")
+          .toUpperCase(),
+        status: temple.active ? "Active Partner" : "Draft",
+        kyc: temple.verified ? "Verified" : "Pending",
+      },
+    ]);
+  }
   const save = (publish) => {
     addTemple({
       ...form,

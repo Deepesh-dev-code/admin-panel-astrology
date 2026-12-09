@@ -90,7 +90,7 @@ function Detail({ label, value, icon: Icon }) {
   );
 }
 
-export default function PanditProfile({ pandits, updatePandit }) {
+export default function PanditProfile({ pandits, setPandits }) {
   const { panditId } = useParams();
   const navigate = useNavigate();
   const pandit = pandits.find((item) => item.id === panditId);
@@ -99,6 +99,13 @@ export default function PanditProfile({ pandits, updatePandit }) {
   const [dispatchMode, setDispatchMode] = useState("Home Visit Puja");
   const [dispatchDate, setDispatchDate] = useState("2026-12-10");
   const [notice, setNotice] = useState("");
+  function updatePandit(id, updates) {
+    setPandits((current) =>
+      current.map((pandit) =>
+        pandit.id === id ? { ...pandit, ...updates } : pandit,
+      ),
+    );
+  }
   if (!pandit)
     return (
       <main className="p-8">

@@ -125,7 +125,7 @@ function UploadTile({
   );
 }
 
-export default function AddPandit({ addPandit }) {
+export default function AddPandit({ setPandits }) {
   const navigate = useNavigate();
   const [form, setForm] = useState(initialForm);
   const [photo, setPhoto] = useState(null);
@@ -148,6 +148,10 @@ export default function AddPandit({ addPandit }) {
           : [...values, value],
       };
     });
+
+  function addPandit(pandit) {
+    setPandits((current) => [pandit, ...current]);
+  }
 
   const submit = (status) => {
     if (!form.name.trim() || !form.mobile.trim() || !form.city.trim()) {

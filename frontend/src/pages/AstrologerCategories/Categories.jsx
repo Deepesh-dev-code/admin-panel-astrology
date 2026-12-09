@@ -9,10 +9,17 @@ import {
   SearchBox,
   Stat,
 } from "../Astrologers/components/ui";
-export default function Categories({ categories, astrologers, updateCategory }) {
+export default function Categories({ categories, astrologers, setCategories }) {
   const nav = useNavigate();
   const [filter, setFilter] = useState("All Categories");
   const [query, setQuery] = useState("");
+  function updateCategory(id, updates) {
+    setCategories((current) =>
+      current.map((category) =>
+        category.id === id ? { ...category, ...updates } : category,
+      ),
+    );
+  }
   const list = categories.filter(
     (category) =>
       (filter === "All Categories" ||

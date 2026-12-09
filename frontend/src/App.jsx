@@ -1,8 +1,31 @@
+import { useState } from "react";
 import AppRoutes from "./routes/AppRoutes";
+import {
+  initialAstrologers,
+  initialCategories,
+} from "./pages/Astrologers/data/mockData";
+import { initialPandits } from "./pages/Pandits/data/mockData";
+import { initialTemples } from "./pages/Temples/data/templesData";
 import "./App.css";
 
 function App() {
-  return <AppRoutes />;
+  const [astrologers, setAstrologers] = useState(initialAstrologers);
+  const [categories, setCategories] = useState(initialCategories);
+  const [pandits, setPandits] = useState(initialPandits);
+  const [temples, setTemples] = useState(initialTemples);
+
+  return (
+    <AppRoutes
+      astrologers={astrologers}
+      setAstrologers={setAstrologers}
+      categories={categories}
+      setCategories={setCategories}
+      pandits={pandits}
+      setPandits={setPandits}
+      temples={temples}
+      setTemples={setTemples}
+    />
+  );
 }
 
 export default App;

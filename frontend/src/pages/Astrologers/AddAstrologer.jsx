@@ -10,7 +10,7 @@ import {
   Select,
   Textarea,
 } from "./components/ui";
-export default function AddAstrologer({ categories, addAstrologer }) {
+export default function AddAstrologer({ categories, setAstrologers }) {
   const nav = useNavigate();
   const [form, setForm] = useState({
     name: "",
@@ -34,6 +34,30 @@ export default function AddAstrologer({ categories, addAstrologer }) {
       k,
       form[k].includes(v) ? form[k].filter((x) => x !== v) : [...form[k], v],
     );
+  function addAstrologer(data) {
+    setAstrologers((current) => [
+      {
+        ...data,
+        id: `AST-${2100 + current.length}`,
+        avatar: (data.name || "NA")
+          .split(/\s+/)
+          .slice(0, 2)
+          .map((part) => part[0])
+          .join("")
+          .toUpperCase(),
+        status: "Offline",
+        application: data.application || "Approved",
+        rating: 0,
+        reviews: 0,
+        consultations: 0,
+        earnings: 0,
+        joined: "Today",
+        kyc: "Pending",
+        intro: "Pending Review",
+      },
+      ...current,
+    ]);
+  }
   const submit = (application) => {
     if (!form.name.trim() || !form.mobile.trim() || !form.email.trim()) {
       setNotice("Please complete name, mobile number and email address.");
