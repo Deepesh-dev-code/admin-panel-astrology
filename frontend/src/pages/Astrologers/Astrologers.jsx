@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Activity, BadgeCheck, Filter, Plus, Star, Users } from "lucide-react";
 import {
@@ -20,17 +20,11 @@ const tabs = [
 const fmt = (n) => new Intl.NumberFormat("en-IN").format(n || 0);
 export default function Astrologers({ astrologers }) {
   const nav = useNavigate();
-  // Listing controls and measured page size keep the table responsive.
+  // Listing controls and fixed page size.
   const [tab, setTab] = useState(tabs[0]);
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(5);
-  const panel = useRef(null),
-    toolbar = useRef(null),
-    thead = useRef(null),
-    footer = useRef(null),
-    row = useRef(null),
-    sizeRef = useRef(5);
+  const pageSize = 6;
   const filtered = astrologers.filter((astrologer) => {
     const normalizedQuery = query.toLowerCase();
     const matchesSearch =
@@ -51,57 +45,6 @@ export default function Astrologers({ astrologers }) {
     return matchesSearch && matchesTab;
   });
 
-  // Recalculate visible table rows when the panel or viewport changes size.
-  useEffect(() => {
-    const measure = () => {
-      if (
-        !panel.current ||
-        !toolbar.current ||
-        !thead.current ||
-        !footer.current ||
-        !row.current
-      ) {
-        return;
-      }
-
-      const panelTop = panel.current.getBoundingClientRect().top;
-      const availableHeight =
-        window.innerHeight -
-        panelTop -
-        toolbar.current.getBoundingClientRect().height -
-        thead.current.getBoundingClientRect().height -
-        footer.current.getBoundingClientRect().height -
-        30;
-      const rowHeight = row.current.getBoundingClientRect().height;
-      if (!rowHeight) return;
-
-      const nextPageSize = Math.max(
-        1,
-        Math.floor(availableHeight / rowHeight),
-      );
-      if (nextPageSize !== sizeRef.current) {
-        sizeRef.current = nextPageSize;
-        setPageSize(nextPageSize);
-        setPage(1);
-      }
-    };
-
-    measure();
-    const nodes = [
-      panel.current,
-      toolbar.current,
-      thead.current,
-      footer.current,
-      row.current,
-    ].filter(Boolean);
-    const ro = new ResizeObserver(measure);
-    nodes.forEach((n) => ro.observe(n));
-    window.addEventListener("resize", measure);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, [filtered.length]);
   const total = Math.max(1, Math.ceil(filtered.length / pageSize)),
     safe = Math.min(page, total),
     shown = filtered.slice((safe - 1) * pageSize, safe * pageSize);
@@ -165,12 +108,10 @@ export default function Astrologers({ astrologers }) {
         />
       </div>
       <section
-        ref={panel}
         className="overflow-hidden rounded-[13px] border border-[#e8e2d8] bg-white shadow-[0_2px_6px_rgb(0_0_0_/_6%)]"
       >
         {/* Tab filters and search controls. */}
         <div
-          ref={toolbar}
           className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eee9e1] px-4 py-3"
         >
           <div
@@ -208,7 +149,7 @@ export default function Astrologers({ astrologers }) {
             />
           </div>
         </div>
-        {/* Scrollable records table and responsive pagination. */}
+        {/* Scrollable records table and pagination. */}
         <div className="overflow-x-auto">
           <table className="w-full min-w-[850px] table-fixed border-collapse text-left">
             <colgroup>
@@ -219,10 +160,7 @@ export default function Astrologers({ astrologers }) {
               <col className="w-[12%]" />
               <col className="w-[13%]" />
             </colgroup>
-            <thead
-              ref={thead}
-              className="bg-[#fbfaf8] text-[10px] font-bold uppercase tracking-[.05em] text-[#858077]"
-            >
+            <thead className="bg-[#fbfaf8] text-[10px] font-bold uppercase tracking-[.05em] text-[#858077]">
               <tr>
                 {[
                   "Astrologer",
@@ -240,10 +178,9 @@ export default function Astrologers({ astrologers }) {
             </thead>
             <tbody className="divide-y divide-[#eee9e1]">
               {shown.length ? (
-                shown.map((a, i) => (
+                shown.map((a) => (
                   <tr
                     key={a.id}
-                    ref={i === 0 ? row : null}
                     className="h-[67px] transition-colors hover:bg-[#fffdf9]"
                   >
                     <td className="px-3 py-2">
@@ -325,7 +262,7 @@ export default function Astrologers({ astrologers }) {
             </tbody>
           </table>
         </div>
-        <div ref={footer}>
+        <div>
           <Pager page={safe} total={total} onChange={setPage} />
         </div>
       </section>

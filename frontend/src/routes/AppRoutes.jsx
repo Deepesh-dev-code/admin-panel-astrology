@@ -54,113 +54,97 @@ function AppRoutes({
 }) {
   return (
     <Routes>
-        <Route element={<AdminLayout />}>
-          <Route index element={<Dashboard />} />
+      <Route element={<AdminLayout />}>
+        <Route index element={<Dashboard />} />
 
-          <Route path="users" element={<Users />} />
-          <Route path="users/:userId" element={<UserProfile />} />
+        <Route path="users" element={<Users />} />
+        <Route path="users/:userId" element={<UserProfile />} />
 
-          <Route
-            path="astrologers"
-            element={<Astrologers astrologers={astrologers} />}
-          />
-          <Route
-            path="astrologers/new"
-            element={
-              <AddAstrologer
-                categories={categories}
-                setAstrologers={setAstrologers}
-              />
-            }
-          />
-          <Route
-            path="astrologers/:astrologerId/review"
-            element={
-              <ReviewApplication
-                astrologers={astrologers}
-                setAstrologers={setAstrologers}
-              />
-            }
-          />
-          <Route
-            path="astrologers/:astrologerId"
-            element={
-              <AstrologerProfile
-                astrologers={astrologers}
-                categories={categories}
-                setAstrologers={setAstrologers}
-              />
-            }
-          />
+        <Route
+          path="astrologers"
+          element={<Astrologers astrologers={astrologers} />}
+        />
+        <Route
+          path="astrologers/new"
+          element={
+            <AddAstrologer
+              categories={categories}
+              setAstrologers={setAstrologers}
+            />
+          }
+        />
+        <Route
+          path="astrologers/:astrologerId/review"
+          element={
+            <ReviewApplication
+              astrologers={astrologers}
+              setAstrologers={setAstrologers}
+            />
+          }
+        />
+        <Route
+          path="astrologers/:astrologerId"
+          element={
+            <AstrologerProfile
+              astrologers={astrologers}
+              categories={categories}
+              setAstrologers={setAstrologers}
+            />
+          }
+        />
 
-          <Route
-            path="astrologer-categories"
-            element={
-              <Categories
-                categories={categories}
-                astrologers={astrologers}
-                setCategories={setCategories}
-              />
-            }
-          />
-          <Route
-            path="astrologer-categories/new"
-            element={
-              <CategoryFormRoute
-                categories={categories}
-                setCategories={setCategories}
-              />
-            }
-          />
-          <Route
-            path="astrologer-categories/:categoryId/edit"
-            element={
-              <CategoryFormRoute
-                categories={categories}
-                setCategories={setCategories}
-              />
-            }
-          />
+        <Route
+          path="astrologer-categories"
+          element={
+            <Categories
+              categories={categories}
+              astrologers={astrologers}
+              setCategories={setCategories}
+            />
+          }
+        />
+        <Route
+          path="astrologer-categories/new"
+          element={
+            <CategoryFormRoute
+              categories={categories}
+              setCategories={setCategories}
+            />
+          }
+        />
+        <Route
+          path="astrologer-categories/:categoryId/edit"
+          element={
+            <CategoryFormRoute
+              categories={categories}
+              setCategories={setCategories}
+            />
+          }
+        />
 
-          <Route
-            path="pandits"
-            element={<Pandits pandits={pandits} />}
-          />
-          <Route
-            path="pandits/new"
-            element={<AddPandit setPandits={setPandits} />}
-          />
-          <Route
-            path="pandits/:panditId"
-            element={
-              <PanditProfile
-                pandits={pandits}
-                setPandits={setPandits}
-              />
-            }
-          />
+        <Route path="pandits" element={<Pandits pandits={pandits} />} />
+        <Route
+          path="pandits/new"
+          element={<AddPandit setPandits={setPandits} />}
+        />
+        <Route
+          path="pandits/:panditId"
+          element={<PanditProfile pandits={pandits} setPandits={setPandits} />}
+        />
 
-          <Route
-            path="temples"
-            element={<Temples temples={temples} />}
-          />
-          <Route
-            path="temples/new"
-            element={<AddTemple setTemples={setTemples} />}
-          />
-          <Route
-            path="temples/:templeId"
-            element={
-              <TempleProfile
-                temples={temples}
-                setTemples={setTemples}
-              />
-            }
-          />
-          <Route path="puja" element={<Puja pujas={pujas} />} />
-          <Route path="puja/new" element={<AddPuja setPujas={setPujas} />} />
-          <Route path="*" element={<Dashboard />} />
-        </Route>
+        <Route path="temples" element={<Temples temples={temples} />} />
+        <Route
+          path="temples/new"
+          element={<AddTemple setTemples={setTemples} />}
+        />
+        <Route
+          path="temples/:templeId"
+          element={<TempleProfile temples={temples} setTemples={setTemples} />}
+        />
+        <Route path="puja" element={<Puja pujas={pujas} />} />
+        <Route path="puja/new" element={<AddPuja setPujas={setPujas} />} />
+        <Route path="*" element={<Dashboard />} />
+      </Route>
     </Routes>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Flame,
@@ -30,38 +30,11 @@ const hasOnline = (p) => (p.channels || []).some((x) => /online/i.test(x));
 
 export default function Puja({ pujas = [] }) {
   const navigate = useNavigate();
-  const tableRef = useRef(null);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All Pujas");
   const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(6);
+  const pageSize = 6;
   const [selectedPuja, setSelectedPuja] = useState(null);
-
-  // Measure the visible catalog space in the browser so pagination adapts
-  // to the actual viewport instead of relying on a fixed number of rows.
-  useEffect(() => {
-    const measureRows = () => {
-      const element = tableRef.current;
-      if (!element) return;
-      const rect = element.getBoundingClientRect();
-      const availableHeight = Math.max(
-        240,
-        window.innerHeight - rect.top - 112,
-      );
-      setPageSize(Math.max(3, Math.min(10, Math.floor(availableHeight / 66))));
-    };
-    measureRows();
-    const observer =
-      typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(measureRows)
-        : null;
-    if (tableRef.current && observer) observer.observe(tableRef.current);
-    window.addEventListener("resize", measureRows);
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener("resize", measureRows);
-    };
-  }, []);
 
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -79,8 +52,6 @@ export default function Puja({ pujas = [] }) {
       return matchesSearch && matchesFilter;
     });
   }, [pujas, search, filter]);
-
-  useEffect(() => setPage(1), [search, filter, pageSize, pujas.length]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const safePage = Math.min(page, totalPages);
@@ -144,7 +115,6 @@ export default function Puja({ pujas = [] }) {
       </div>
 
       <section
-        ref={tableRef}
         className="overflow-hidden rounded-[13px] border border-[#e8e2d8] bg-white shadow-[0_2px_6px_rgb(0_0_0_/_5%)]"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eee9e1] px-4 py-3">
@@ -153,7 +123,10 @@ export default function Puja({ pujas = [] }) {
               <button
                 key={value}
                 type="button"
-                onClick={() => setFilter(value)}
+                onClick={() => {
+                  setFilter(value);
+                  setPage(1);
+                }}
                 className={`rounded-full px-3.5 py-2 text-[12px] font-semibold transition-colors ${filter === value ? "bg-[#f3ad1d] text-[#21190a]" : "bg-[#f1efe9] text-[#5e594f] hover:bg-[#e9e5dc]"}`}
               >
                 {value}
@@ -165,7 +138,10 @@ export default function Puja({ pujas = [] }) {
             <Search size={15} />
             <input
               value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              onChange={(event) => {
+                setSearch(event.target.value);
+                setPage(1);
+              }}
               placeholder="Search puja name, deity, category, or ID..."
               className="w-full bg-transparent text-[12px] outline-none"
             />

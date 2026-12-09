@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Landmark,
@@ -28,10 +28,7 @@ export default function Temples({ temples }) {
   const [filter, setFilter] = useState(filters[0]);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(6);
-
-  const tableRef = useRef(null);
-  const rowRef = useRef(null);
+  const pageSize = 6;
 
   // Filter temples based on selected tab and search query
   const filtered = temples.filter((temple) => {
@@ -46,38 +43,6 @@ export default function Temples({ temples }) {
         (filter === filters[3] && temple.kyc !== "Verified"))
     );
   });
-
-  // Recalculate visible table rows when the table or viewport changes.
-  useEffect(() => {
-    const measure = () => {
-      if (!tableRef.current) return;
-
-      const box = tableRef.current.getBoundingClientRect();
-      const rowHeight = rowRef.current?.getBoundingClientRect().height || 74;
-
-      const available = Math.max(
-        1,
-        Math.floor((window.innerHeight - box.top - 118) / rowHeight),
-      );
-
-      setPageSize(Math.max(3, Math.min(8, available)));
-    };
-
-    measure();
-
-    const ro = new ResizeObserver(measure);
-
-    if (tableRef.current) {
-      ro.observe(tableRef.current);
-    }
-
-    window.addEventListener("resize", measure);
-
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, []);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
 
@@ -155,7 +120,6 @@ export default function Temples({ temples }) {
 
       {/* Temple Listing */}
       <section
-        ref={tableRef}
         className="
           overflow-hidden rounded-[13px]
           border border-[#e8e2d8]
@@ -266,9 +230,8 @@ export default function Temples({ temples }) {
 
             <tbody className="divide-y divide-[#eee9e1]">
               {rows.length ? (
-                rows.map((t, i) => (
+                rows.map((t) => (
                   <tr
-                    ref={i === 0 ? rowRef : null}
                     key={t.id}
                     className="transition-colors hover:bg-[#fffdf9]"
                   >

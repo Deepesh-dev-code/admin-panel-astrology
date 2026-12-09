@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import {
   CalendarDays,
   Download,
@@ -74,18 +74,12 @@ function initials(name) {
 }
 
 function Users() {
-  // List filters, search text, and viewport-measured page size.
+  // List filters and search text.
   const [statusFilter, setStatusFilter] = useState("All Users");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(1);
+  const pageSize = 6;
   const navigate = useNavigate();
-  const pageSizeRef = useRef(1);
-  const pageRef = useRef(null);
-  const toolbarRef = useRef(null);
-  const tableHeadRef = useRef(null);
-  const footerRef = useRef(null);
-  const rowRef = useRef(null);
 
   const normalizedQuery = query.trim().toLowerCase();
   const filteredUsers = usersData.filter((user) => {
@@ -98,64 +92,6 @@ function Users() {
         .includes(normalizedQuery);
     return matchesStatus && matchesQuery;
   });
-
-  useEffect(() => {
-    // Fit as many complete user rows as the current viewport allows.
-    const recalculatePageSize = () => {
-      const panel = pageRef.current;
-      const toolbar = toolbarRef.current;
-      const tableHead = tableHeadRef.current;
-      const footer = footerRef.current;
-      const row = rowRef.current;
-      if (!panel || !toolbar || !tableHead || !footer || !row) return;
-
-      const panelTop = panel.getBoundingClientRect().top;
-      const footerHeight = footer.getBoundingClientRect().height;
-      const toolbarHeight = toolbar.getBoundingClientRect().height;
-      const tableHeadHeight = tableHead.getBoundingClientRect().height;
-      const bottomPadding =
-        Number.parseFloat(getComputedStyle(panel).paddingBottom) || 0;
-      const availableRowSpace = Math.max(
-        0,
-        window.innerHeight -
-          panelTop -
-          toolbarHeight -
-          tableHeadHeight -
-          footerHeight -
-          bottomPadding,
-      );
-      const measuredRowHeight = row.getBoundingClientRect().height;
-      if (!measuredRowHeight) return;
-
-      const nextPageSize = Math.max(
-        1,
-        Math.floor(availableRowSpace / measuredRowHeight),
-      );
-      if (pageSizeRef.current !== nextPageSize) {
-        pageSizeRef.current = nextPageSize;
-        setPageSize(nextPageSize);
-        setPage(1);
-      }
-    };
-
-    recalculatePageSize();
-    const nodes = [
-      pageRef.current,
-      toolbarRef.current,
-      tableHeadRef.current,
-      footerRef.current,
-      rowRef.current,
-    ].filter(Boolean);
-    const observer = new ResizeObserver(recalculatePageSize);
-    nodes.forEach((node) => observer.observe(node));
-    window.addEventListener("resize", recalculatePageSize);
-    window.visualViewport?.addEventListener("resize", recalculatePageSize);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", recalculatePageSize);
-      window.visualViewport?.removeEventListener("resize", recalculatePageSize);
-    };
-  }, []);
 
   const totalPages = Math.max(1, Math.ceil(filteredUsers.length / pageSize));
   const safePage = Math.min(page, totalPages);
@@ -249,12 +185,10 @@ function Users() {
       </section>
 
       <section
-        ref={pageRef}
         className="overflow-hidden rounded-[14px] border border-[#e8e2d8] bg-white shadow-[0_2px_6px_rgb(0_0_0_/_7%)]"
       >
         {/* Status tabs, search field, and CSV export action. */}
         <div
-          ref={toolbarRef}
           className="flex min-h-[68px] items-center justify-between gap-4 border-b border-[#eee9e1] px-5 py-3 max-[820px]:flex-wrap max-[820px]:gap-3 max-[560px]:px-3"
         >
           <div
@@ -317,7 +251,6 @@ function Users() {
               <col className="w-[13%]" />
             </colgroup>
             <thead
-              ref={tableHeadRef}
               className="bg-[#fbfaf8] text-[10px] font-bold tracking-[.04em] text-[#858077] uppercase"
             >
               <tr>
@@ -334,7 +267,6 @@ function Users() {
                 visibleUsers.map((user, index) => (
                   <tr
                     key={user.id}
-                    ref={index === 0 ? rowRef : undefined}
                     className="h-[69px]"
                   >
                     <td className="px-5 py-[10px]">
@@ -412,7 +344,6 @@ function Users() {
 
         {/* Result range and user list pagination. */}
         <div
-          ref={footerRef}
           className="flex min-h-[58px] items-center justify-between gap-3 border-t border-[#eee9e1] px-5 py-3 max-[560px]:flex-col max-[560px]:items-start max-[560px]:px-3"
         >
           <p className="text-[11px] text-[#89847c]">
