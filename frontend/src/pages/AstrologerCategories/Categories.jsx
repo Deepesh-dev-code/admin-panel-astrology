@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Eye, EyeOff, Grid2X2, Plus } from "lucide-react";
+import { Eye, EyeOff, Grid2X2, Plus, ChevronRight } from "lucide-react";
 import {
   Button,
   PageHeading,
@@ -9,12 +9,12 @@ import {
   SearchBox,
   Stat,
 } from "../Astrologers/components/ui";
+
 export default function Categories({ categories, astrologers, setCategories }) {
   const nav = useNavigate();
-  // Listing filters and category visibility updates.
   const [filter, setFilter] = useState("All Categories");
   const [query, setQuery] = useState("");
-  // Keep the shared category collection in sync with the listing toggle.
+
   function updateCategory(id, updates) {
     setCategories((current) =>
       current.map((category) =>
@@ -22,6 +22,9 @@ export default function Categories({ categories, astrologers, setCategories }) {
       ),
     );
   }
+
+  const activeCount = categories.filter((c) => c.status === "Active").length;
+  const hiddenCount = categories.length - activeCount;
   const list = categories.filter(
     (category) =>
       (filter === "All Categories" ||
@@ -32,9 +35,9 @@ export default function Categories({ categories, astrologers, setCategories }) {
         .toLowerCase()
         .includes(query.toLowerCase()),
   );
+
   return (
-    <main className="min-h-[calc(100vh-61px)] bg-[#f8f6f2] px-[26px] pt-5 pb-8 max-[820px]:px-4 max-[560px]:px-3 [&_button:not(:disabled)]:cursor-pointer [&_button]:transition-colors [&_a]:cursor-pointer">
-      {/* Category page heading and collection summary. */}
+    <main className="min-h-[calc(100vh-61px)] bg-[#f8f6f2] px-[30px] pt-6 pb-10 max-[820px]:px-4 max-[560px]:px-3">
       <PageHeading
         title="Astrologer Categories"
         description="Manage consultation categories and specialties displayed across the Customer App, Astrologer App, and Website."
@@ -45,7 +48,8 @@ export default function Categories({ categories, astrologers, setCategories }) {
           </Button>
         }
       />
-      <div className="mb-4 grid grid-cols-3 gap-3 max-[600px]:grid-cols-1">
+
+      <div className="mb-5 grid grid-cols-3 gap-4 max-[700px]:grid-cols-1">
         <Stat
           label="Total Categories"
           value={categories.length}
@@ -53,37 +57,41 @@ export default function Categories({ categories, astrologers, setCategories }) {
         />
         <Stat
           label="Active on App & Web"
-          value={categories.filter((c) => c.status === "Active").length}
+          value={activeCount}
           icon={Eye}
           tone="green"
         />
         <Stat
           label="Hidden / Draft"
-          value={categories.filter((c) => c.status !== "Active").length}
+          value={hiddenCount}
           icon={EyeOff}
           tone="purple"
         />
       </div>
-      <Panel className="!p-0">
-        {/* Status tabs and category search. */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eee9e1] px-4 py-3">
-          <div className="flex gap-1">
-            {["All Categories", "Active", "Hidden"].map((t) => (
-              <button
-                key={t}
-                onClick={() => setFilter(t)}
-                className={`rounded-[12px] px-3 py-2 text-[12px] font-semibold transition-colors ${filter === t ? "bg-[#f3ad1d] text-[#21190a]" : "bg-[#f8f6f2] text-[#6c675f] hover:bg-[#f1eee7]"}`}
-              >
-                {t}
-                {t === "All Categories"
-                  ? ` (${categories.length})`
-                  : t === "Active"
-                    ? ` (${categories.filter((c) => c.status === "Active").length})`
-                    : ` (${categories.filter((c) => c.status !== "Active").length})`}
-              </button>
-            ))}
+
+      <Panel className="!overflow-hidden !p-0">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#eee9e1] bg-white px-5 py-4">
+          <div className="flex flex-wrap gap-2">
+            {["All Categories", "Active", "Hidden"].map((tab) => {
+              const count =
+                tab === "All Categories"
+                  ? categories.length
+                  : tab === "Active"
+                    ? activeCount
+                    : hiddenCount;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setFilter(tab)}
+                  className={`rounded-full px-4 py-2 text-[12px] font-semibold transition-colors ${filter === tab ? "bg-[#f3ad1d] text-[#21190a] shadow-sm" : "border border-[#eee9e1] bg-[#faf9f6] text-[#6c675f] hover:bg-[#f1eee7]"}`}
+                >
+                  {tab} <span className="opacity-75">({count})</span>
+                </button>
+              );
+            })}
           </div>
-          <div className="w-full max-w-[260px]">
+          <div className="w-full max-w-[300px]">
             <SearchBox
               value={query}
               onChange={setQuery}
@@ -91,10 +99,10 @@ export default function Categories({ categories, astrologers, setCategories }) {
             />
           </div>
         </div>
-        {/* Category details, assigned astrologer counts, and visibility action. */}
+
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[680px] text-left">
-            <thead className="bg-[#fbfaf8] text-[10px] font-bold uppercase tracking-wide text-[#89847c]">
+          <table className="w-full min-w-[720px] text-left">
+            <thead className="bg-[#f8f6f2] text-[10px] font-bold uppercase tracking-[0.07em] text-[#89847c]">
               <tr>
                 {[
                   "Category",
@@ -102,75 +110,86 @@ export default function Categories({ categories, astrologers, setCategories }) {
                   "Assigned Astrologers",
                   "Status",
                   "Action",
-                ].map((x) => (
-                  <th key={x} className="px-4 py-3">
-                    {x}
+                ].map((heading) => (
+                  <th key={heading} className="px-5 py-4">
+                    {heading}
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody className="divide-y divide-[#eee9e1]">
-              {list.map((c) => {
-                const count = astrologers.filter((a) =>
-                  a.categories.includes(c.id),
+              {list.map((category) => {
+                const count = astrologers.filter((astrologer) =>
+                  (astrologer.categories || []).includes(category.id),
                 ).length;
                 return (
                   <tr
-                    key={c.id}
-                    className="h-[61px] transition-colors hover:bg-[#fffdf9]"
+                    key={category.id}
+                    className="h-[76px] bg-white transition-colors hover:bg-[#fffdf9]"
                   >
-                    <td className="px-4 py-2">
-                      <div className="flex items-center gap-2.5">
-                        <span className="grid size-8 place-items-center rounded-lg bg-[#fff4dc] text-[14px] text-[#ba8b24]">
-                          {c.icon}
+                    <td className="px-5 py-3">
+                      <div className="flex items-center gap-3">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-[#f1e4c7] bg-[#fff5df] text-[17px] text-[#ba8b24]">
+                          {category.icon}
                         </span>
-                        <div>
+                        <div className="min-w-0">
                           <p className="text-[13px] font-semibold text-[#302e2a]">
-                            {c.name}
+                            {category.name}
                           </p>
-                          <p className="text-[11px] text-[#999287]">{c.id}</p>
+                          <p className="mt-0.5 text-[11px] text-[#999287]">
+                            {category.id}
+                          </p>
                         </div>
                       </div>
                     </td>
-                    <td className="max-w-[230px] px-4 py-2 text-[12px] text-[#77736c]">
-                      {c.tagline}
+                    <td className="max-w-[260px] px-5 py-3 text-[12px] leading-5 text-[#77736c]">
+                      {category.tagline}
                     </td>
-                    <td className="px-4 py-2">
-                      <b className="text-[13px] font-semibold">{count}</b>
-                      <span className="ml-1 text-[11px] text-[#89847c]">
+                    <td className="px-5 py-3">
+                      <span className="text-[14px] font-semibold text-[#302e2a]">
+                        {count}
+                      </span>
+                      <span className="ml-1.5 text-[11px] text-[#89847c]">
                         Astrologers
                       </span>
                     </td>
-                    <td className="px-4 py-2">
-                      <Pill tone={c.status === "Active" ? "green" : "neutral"}>
-                        {c.status}
+                    <td className="px-5 py-3">
+                      <Pill
+                        tone={
+                          category.status === "Active" ? "green" : "neutral"
+                        }
+                      >
+                        {category.status}
                       </Pill>
                     </td>
-                    <td className="px-4 py-2">
-                      <div className="flex items-center gap-2">
-                        <Button
-                          variant="outline"
-                          className="min-h-[30px] px-3 py-[7px] text-[11px]"
-                          onClick={() =>
-                            nav(`/astrologer-categories/${c.id}/edit`)
-                          }
-                        >
-                          Edit
-                        </Button>
+                    <td className="px-5 py-3">
+                      <div className="flex items-center gap-3">
                         <button
                           type="button"
-                          aria-label={`Toggle ${c.name}`}
                           onClick={() =>
-                            updateCategory(c.id, {
+                            nav(`/astrologer-categories/${category.id}/edit`)
+                          }
+                          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#e9e5dc] bg-white px-3 text-[12px] font-semibold text-[#514b42] transition-colors hover:border-[#e8b43d] hover:bg-[#fff8e9]"
+                        >
+                          Manage <ChevronRight size={15} />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label={`Toggle ${category.name}`}
+                          aria-pressed={category.status === "Active"}
+                          onClick={() =>
+                            updateCategory(category.id, {
                               status:
-                                c.status === "Active" ? "Hidden" : "Active",
-                              app: c.status !== "Active",
+                                category.status === "Active"
+                                  ? "Hidden"
+                                  : "Active",
+                              app: category.status !== "Active",
                             })
                           }
-                          className={`h-5 w-9 rounded-full p-0.5 transition-colors ${c.status === "Active" ? "bg-[#f0ad20]" : "bg-[#d8d4cc]"}`}
+                          className={`relative h-5 w-9 rounded-full p-0.5 transition-colors ${category.status === "Active" ? "bg-[#f0ad20]" : "bg-[#d8d4cc]"}`}
                         >
                           <span
-                            className={`block size-4 rounded-full bg-white transition-transform ${c.status === "Active" ? "translate-x-4" : ""}`}
+                            className={`block size-4 rounded-full bg-white shadow-sm transition-transform ${category.status === "Active" ? "translate-x-4" : ""}`}
                           />
                         </button>
                       </div>
@@ -178,13 +197,23 @@ export default function Categories({ categories, astrologers, setCategories }) {
                   </tr>
                 );
               })}
+              {list.length === 0 && (
+                <tr>
+                  <td
+                    colSpan={5}
+                    className="px-5 py-12 text-center text-[13px] text-[#89847c]"
+                  >
+                    No categories found. Try changing your search or filter.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#eee9e1] px-4 py-3 text-[11px] text-[#918b81]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#eee9e1] bg-white px-5 py-4 text-[11px] text-[#918b81]">
           <span>
-            Showing all {list.length} consultation categories synced with
-            AstroMul ecosystem
+            Showing {list.length} of {categories.length} consultation categories
+            synced with AstroMul ecosystem
           </span>
           <span>Last cloud sync: just now</span>
         </div>

@@ -72,7 +72,7 @@ export default function CategoryForm({
     nav("/astrologer-categories");
   };
   return (
-    <main className="min-h-[calc(100vh-61px)] bg-[#f8f6f2] px-[26px] pt-5 pb-8 max-[820px]:px-4 max-[560px]:px-3">
+    <main className="min-h-[calc(100vh-61px)] bg-[#f8f6f2] px-[30px] pt-6 pb-10 max-[820px]:px-4 max-[560px]:px-3">
       {/* Form heading, cancel action, and save/publish action. */}
       <PageHeading
         title={
@@ -92,13 +92,13 @@ export default function CategoryForm({
           </>
         }
       />
-      <div className="grid grid-cols-[minmax(0,1.6fr)_minmax(250px,.8fr)] items-start gap-4 max-[850px]:grid-cols-1">
+      <div className="grid grid-cols-[minmax(0,1.65fr)_minmax(290px,.78fr)] items-start gap-5 max-[900px]:grid-cols-1">
         {/* Category identity, description, icon, and display priority. */}
         <Panel
           title="1. Basic Category Information"
-          subtitle="Define how this consultation category appears"
+          subtitle="Define how this consultation category appears across AstroMul platforms."
         >
-          <div className="grid grid-cols-2 gap-3 max-[560px]:grid-cols-1">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-4 max-[560px]:grid-cols-1">
             <Field label="CATEGORY NAME">
               <Input
                 value={form.name}
@@ -131,7 +131,7 @@ export default function CategoryForm({
                 />
               </Field>
             </div>
-            <div className="flex items-center gap-3 rounded-lg border border-[#eee9e1] p-3">
+            <div className="flex min-h-[76px] items-center gap-3 rounded-xl border border-[#e9e5dc] bg-[#faf9f6] p-3">
               <span className="grid size-9 place-items-center rounded-lg bg-[#fff4dc] text-[#b78a23]">
                 {form.icon}
               </span>
@@ -169,7 +169,7 @@ export default function CategoryForm({
           {/* Distribution toggles and live app preview. */}
           <Panel
             title="2. Visibility & Distribution"
-            subtitle="Control visibility across platforms"
+            subtitle="Control visibility across platform touchpoints."
           >
             <div className="grid gap-3">
               {[
@@ -191,7 +191,7 @@ export default function CategoryForm({
               ].map(([t, d, k]) => (
                 <div
                   key={k}
-                  className="flex items-start justify-between gap-2 rounded-lg bg-[#faf9f6] p-3"
+                  className="flex min-h-[76px] items-center justify-between gap-3 rounded-xl border border-[#eee9e1] bg-[#faf9f6] p-3"
                 >
                   <div>
                     <p className="text-[12px] font-bold">{t}</p>
@@ -214,7 +214,7 @@ export default function CategoryForm({
                           : e.target.checked,
                       )
                     }
-                    className="mt-1 size-4 accent-[#e6a71a]"
+                    className="relative mt-0 h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full bg-[#d8d5cd] transition-colors checked:bg-[#f0ad20] before:absolute before:left-1 before:top-1 before:size-4 before:rounded-full before:bg-white before:shadow-sm before:transition-transform checked:before:translate-x-5"
                   />
                 </div>
               ))}
@@ -226,9 +226,9 @@ export default function CategoryForm({
           </Panel>
           <Panel
             title="3. Live App Preview"
-            subtitle="Real-time render inside the AstroMul mobile app"
+            subtitle="Real-time render inside the AstroMul mobile apps."
           >
-            <div className="rounded-[12px] border border-[#eee9e1] bg-[#faf9f6] p-3">
+            <div className="rounded-xl border border-[#e9e5dc] bg-[#faf9f6] p-4">
               <p className="text-[10px] font-bold text-[#918b81]">
                 HOME TAB FILTER PILL:
               </p>
@@ -239,7 +239,7 @@ export default function CategoryForm({
               <p className="mt-4 text-[10px] font-bold text-[#918b81]">
                 CONSULTATION CATEGORY CARD:
               </p>
-              <div className="mt-2 flex items-center gap-2 rounded-lg border border-[#eee9e1] bg-white p-3">
+              <div className="mt-2 flex items-center gap-3 rounded-xl border border-[#e9e5dc] bg-white p-3 shadow-[0_1px_2px_rgba(30,25,15,0.04)]">
                 <span className="grid size-8 place-items-center rounded-lg bg-[#fff4dc]">
                   {form.icon}
                 </span>

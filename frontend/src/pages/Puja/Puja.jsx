@@ -4,12 +4,10 @@ import {
   Flame,
   Plus,
   Search,
-  CheckCircle2,
   Clock3,
   IndianRupee,
   Landmark,
   Video,
-  Pencil,
   ChevronLeft,
   ChevronRight,
   X,
@@ -97,13 +95,13 @@ export default function Puja({ pujas = [] }) {
         <Stat
           label="OFFLINE & MULTI-PANDIT"
           value={offlineCount}
-          icon={CheckCircle2}
+          icon={Landmark}
           tone="green"
         />
         <Stat
           label="ONLINE E-PUJAS"
           value={onlineCount}
-          icon={Landmark}
+          icon={Video}
           tone="purple"
         />
         <Stat
@@ -232,7 +230,7 @@ export default function Puja({ pujas = [] }) {
                         className="inline-flex items-center gap-1 rounded-[7px] border border-[#e8e2d8] px-3 py-1.5 text-[13px] font-semibold text-[#514b41] hover:bg-[#fff7e7]"
                       >
                         {p.status === "Published" ? "Manage" : "Edit"}{" "}
-                        <Pencil size={12} />
+                        <ChevronRight size={12} />
                       </button>
                     </td>
                   </tr>

@@ -168,7 +168,7 @@ function Users() {
             className="flex min-h-[90px] items-center justify-between gap-2 p-[15px_16px] min-[1500px]:min-h-[102px] min-[1500px]:p-[18px_20px] max-[560px]:min-h-[76px] max-[560px]:p-3 max-[560px]:px-[10px]"
           >
             <div>
-              <p className="mb-2 text-[9px] font-bold leading-[1.5] text-[#88837a] uppercase max-[560px]:text-[8px]">
+              <p className="mb-2 text-[13px] font-bold leading-[1.5] text-[#88837a] uppercase max-[560px]:text-[8px]">
                 {label}
               </p>
               <strong className="text-[21px] font-[650] tracking-[-.45px] text-[#282724] max-[560px]:text-lg">

@@ -26,7 +26,7 @@ function StatsCards({ stats }) {
             key={stat.label}
           >
             <div>
-              <p className="mb-2 max-w-[180px] text-[9px] font-bold leading-[1.5] text-[#88837a] uppercase max-[560px]:max-w-[130px] max-[560px]:text-[8px]">
+              <p className="mb-2 max-w-[180px] text-[13px] font-bold leading-[1.5] text-[#88837a] uppercase max-[560px]:max-w-[130px] max-[560px]:text-[8px]">
                 {stat.label}
               </p>
               <strong className="text-[21px] font-[650] tracking-[-.45px] text-[#282724] max-[560px]:text-lg">
@@ -36,7 +36,7 @@ function StatsCards({ stats }) {
             <span
               className={`grid size-[34px] shrink-0 place-items-center rounded-[9px] max-[560px]:size-[29px] ${iconTones[stat.tone] ?? iconTones.stone}`}
             >
-              <Icon size={18} strokeWidth={2} />
+              <Icon size={20} strokeWidth={2} />
             </span>
           </Card>
         );

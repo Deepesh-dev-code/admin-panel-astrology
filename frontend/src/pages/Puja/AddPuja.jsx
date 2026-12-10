@@ -76,18 +76,28 @@ function SectionTitle({ number, icon: Icon, title, description }) {
 function Toggle({ checked, onChange, title, description }) {
   return (
     <label className="flex cursor-pointer items-center justify-between gap-3 rounded-[10px] border border-[#eee9e1] bg-[#f8f6f0] p-3">
-      <span>
+      <span className="min-w-0">
         <strong className="block text-[12px] text-[#302e2a]">{title}</strong>
         <small className="mt-1 block text-[10px] leading-4 text-[#858077]">
           {description}
         </small>
       </span>
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
-        className="size-5 shrink-0 accent-[#e6a71a]"
-      />
+      <span className="relative inline-flex h-[22px] w-[42px] shrink-0 items-center">
+        <input
+          type="checkbox"
+          role="switch"
+          checked={checked}
+          onChange={(e) => onChange(e.target.checked)}
+          aria-label={title}
+          className="peer sr-only"
+        />
+        <span
+          className={`absolute inset-0 rounded-full transition-colors duration-200 ${checked ? "bg-[#efad1d]" : "bg-[#d5d2cc]"} peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#bd8610]`}
+        />
+        <span
+          className={`pointer-events-none absolute left-[3px] top-[3px] size-4 rounded-full bg-white shadow-sm transition-transform duration-200 ${checked ? "translate-x-5" : "translate-x-0"}`}
+        />
+      </span>
     </label>
   );
 }
@@ -144,7 +154,7 @@ export default function AddPuja({ setPujas }) {
     navigate("/puja", { state: { created: true, status: finalStatus } });
   };
   return (
-    <main className="min-h-[calc(100vh-61px)] bg-[#faf8f1] px-[26px] pt-6 pb-10 max-[1100px]:px-[18px] max-[560px]:px-3">
+    <main className="min-h-[calc(100vh-61px)] bg-[#faf8f1] px-[30px] pt-6 pb-10 max-[1100px]:px-[18px] max-[560px]:px-3">
       <header className="mb-7 flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <button
@@ -182,16 +192,16 @@ export default function AddPuja({ setPujas }) {
           {notice}
         </div>
       )}
-      <div className="grid grid-cols-[minmax(0,1.35fr)_minmax(300px,.95fr)] items-start gap-6 max-[900px]:grid-cols-1 max-[560px]:gap-4">
+      <div className="grid grid-cols-[minmax(0,1.4fr)_minmax(300px,.95fr)] items-start gap-6 max-[900px]:grid-cols-1 max-[560px]:gap-4">
         <div className="grid min-w-0 gap-6 max-[560px]:gap-4">
-          <section className="min-w-0 rounded-[12px] border border-[#ebe6dd] bg-white p-4 shadow-[0_2px_6px_rgb(0_0_0_/_5%)] max-[560px]:p-3">
+          <section className="min-w-0 rounded-[14px] border border-[#e7e2d8] bg-white p-[26px] shadow-[0_1px_3px_rgb(35_30_20_/_5%)] max-[700px]:p-4 max-[560px]:p-3">
             <SectionTitle
               number="1"
               icon={BookOpen}
               title="Ritual Basic Details & Category"
               description="Define canonical puja identity, presiding deity, category taxonomy, and sacred duration."
             />
-            <div className="mb-5 flex min-h-[108px] items-center gap-4 rounded-[11px] border border-[#e8e2d8] bg-[#f7f5ef] p-4 max-[560px]:flex-wrap">
+            <div className="mb-5 flex min-h-[108px] items-center gap-4 rounded-[12px] border border-[#e8e2d8] bg-[#f7f5ef] p-4 max-[560px]:flex-wrap">
               <div className="grid size-[74px] shrink-0 place-items-center overflow-hidden rounded-[12px] bg-[#eee4d0] text-[#96701c]">
                 {iconFile ? (
                   <span className="px-2 text-center text-[10px]">
@@ -297,7 +307,7 @@ export default function AddPuja({ setPujas }) {
               />
             </Field>
           </section>
-          <section className="min-w-0 rounded-[12px] border border-[#ebe6dd] bg-white p-4 shadow-[0_2px_6px_rgb(0_0_0_/_5%)] max-[560px]:p-3">
+          <section className="min-w-0 rounded-[14px] border border-[#e7e2d8] bg-white p-[26px] shadow-[0_1px_3px_rgb(35_30_20_/_5%)] max-[700px]:p-4 max-[560px]:p-3">
             <SectionTitle
               number="2"
               icon={PackageCheck}
@@ -312,7 +322,7 @@ export default function AddPuja({ setPujas }) {
                       type="button"
                       key={value}
                       onClick={() => toggleChannel(value)}
-                      className={`min-h-[130px] rounded-[11px] border-2 p-3 text-left transition-colors ${form.channels.includes(value) ? "border-[#efb52d] bg-[#fffaf0]" : "border-[#e8e2d8] bg-white hover:border-[#e6c978]"}`}
+                      className={`min-h-[136px] rounded-[12px] border-2 p-3.5 text-left transition-colors ${form.channels.includes(value) ? "border-[#efb52d] bg-[#fffaf0]" : "border-[#e8e2d8] bg-white hover:border-[#e6c978]"}`}
                     >
                       <span className="flex items-start gap-2">
                         <span
@@ -353,14 +363,14 @@ export default function AddPuja({ setPujas }) {
           </section>
         </div>
         <div className="grid min-w-0 gap-6">
-          <section className="min-w-0 rounded-[12px] border border-[#ebe6dd] bg-white p-4 shadow-[0_2px_6px_rgb(0_0_0_/_5%)] max-[560px]:p-3">
+          <section className="min-w-0 rounded-[14px] border border-[#e7e2d8] bg-white p-[26px] shadow-[0_1px_3px_rgb(35_30_20_/_5%)] max-[700px]:p-4 max-[560px]:p-3">
             <SectionTitle
               number="3"
               icon={IndianRupee}
               title="Dynamic Pandit Pricing Tiers"
               description="Configure scalable dakshina based on pandit group size and ritual grandeur."
             />
-            <div className="mb-4 flex gap-2 rounded-[10px] border border-[#f0dfb6] bg-[#fffaf0] p-3 text-[10px] leading-[1.5] text-[#766b52]">
+            <div className="mb-4 flex gap-2 rounded-[11px] border border-[#f0dfb6] bg-[#fffaf0] p-3.5 text-[10px] leading-[1.5] text-[#766b52]">
               <Info size={16} className="shrink-0 text-[#947016]" />
               Set scalable base dakshina for 1, 3, or 5 pandit offline anushthan
               teams. Commission splits are auto-calculated at checkout.
@@ -393,7 +403,7 @@ export default function AddPuja({ setPujas }) {
             ].map(([key, title, tier, help], i) => (
               <div
                 key={key}
-                className="mb-3 rounded-[11px] border border-[#e8e2d8] bg-[#f8f6f0] p-3"
+                className="mb-3 rounded-[12px] border border-[#e8e2d8] bg-[#f8f6f0] p-3.5"
               >
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <strong className="text-[11px] text-[#302e2a]">
@@ -423,7 +433,7 @@ export default function AddPuja({ setPujas }) {
               </div>
             ))}
           </section>
-          <section className="min-w-0 rounded-[12px] border border-[#ebe6dd] bg-white p-4 shadow-[0_2px_6px_rgb(0_0_0_/_5%)] max-[560px]:p-3">
+          <section className="min-w-0 rounded-[14px] border border-[#e7e2d8] bg-white p-[26px] shadow-[0_1px_3px_rgb(35_30_20_/_5%)] max-[700px]:p-4 max-[560px]:p-3">
             <SectionTitle
               number="4"
               icon={Eye}
@@ -444,7 +454,7 @@ export default function AddPuja({ setPujas }) {
                 description="Pin as prominent banner in the customer app home screen."
               />
             </div>
-            <div className="mt-4 flex gap-2 rounded-[10px] border border-[#f0dfb6] bg-[#fff8e9] p-3 text-[10px] leading-[1.5] text-[#92702c]">
+            <div className="mt-4 flex gap-2 rounded-[11px] border border-[#f0dfb6] bg-[#fff8e9] p-3.5 text-[10px] leading-[1.5] text-[#92702c]">
               <Info size={16} className="shrink-0" />
               Once published, this ritual will instantly appear in the app
               catalog with the configured dynamic 1/3/5-pandit pricing options
