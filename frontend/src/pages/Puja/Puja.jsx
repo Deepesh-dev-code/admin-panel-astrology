@@ -112,9 +112,7 @@ export default function Puja({ pujas = [] }) {
         />
       </div>
 
-      <section
-        className="overflow-hidden rounded-[13px] border border-[#e8e2d8] bg-white shadow-[0_2px_6px_rgb(0_0_0_/_5%)]"
-      >
+      <section className="overflow-hidden rounded-[13px] border border-[#e8e2d8] bg-white shadow-[0_2px_6px_rgb(0_0_0_/_5%)]">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eee9e1] px-4 py-3">
           <div className="flex flex-wrap gap-1.5">
             {FILTERS.map((value) => (

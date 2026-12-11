@@ -29,6 +29,15 @@ import TempleProfile from "../pages/Temples/TempleProfile";
 import Puja from "../pages/Puja/Puja";
 import AddPuja from "../pages/Puja/AddPuja";
 
+// Store & orders
+import Products from "../pages/Products/Products";
+import Orders from "../pages/Orders/Orders";
+import Payments from "../pages/Payments/Payments";
+import Wallet from "../pages/Wallet/Wallet";
+import Refunds from "../pages/Refunds/Refunds";
+import Commission from "../pages/Commission/Commission";
+import Payouts from "../pages/Payouts/Payouts";
+
 function CategoryFormRoute(props) {
   const { categoryId } = useParams();
   return (
@@ -143,6 +152,14 @@ function AppRoutes({
         />
         <Route path="puja" element={<Puja pujas={pujas} />} />
         <Route path="puja/new" element={<AddPuja setPujas={setPujas} />} />
+
+        <Route path="products" element={<Products />} />
+        <Route path="orders" element={<Orders />} />
+        <Route path="payments" element={<Payments />} />
+        <Route path="wallet" element={<Wallet />} />
+        <Route path="refunds" element={<Refunds />} />
+        <Route path="commission" element={<Commission />} />
+        <Route path="payouts" element={<Payouts />} />
         <Route path="*" element={<Dashboard />} />
       </Route>
     </Routes>

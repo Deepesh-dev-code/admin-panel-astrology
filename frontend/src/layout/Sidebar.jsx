@@ -52,18 +52,18 @@ const groups = [
   {
     label: "STORE & ORDERS",
     items: [
-      { label: "Products", icon: Boxes },
-      { label: "Orders", icon: ShoppingBag },
+      { label: "Products", icon: Boxes, to: "/products" },
+      { label: "Orders", icon: ShoppingBag, to: "/orders" },
     ],
   },
   {
     label: "FINANCE & PAYMENTS",
     items: [
-      { label: "Payments", icon: CreditCard },
-      { label: "Wallet", icon: Wallet },
-      { label: "Refund", icon: RotateCcw },
-      { label: "Commission", icon: Percent },
-      { label: "Payout", icon: ArrowUpRight },
+      { label: "Payments", icon: CreditCard, to: "/payments" },
+      { label: "Wallet", icon: Wallet, to: "/wallet" },
+      { label: "Refund", icon: RotateCcw, to: "/refunds" },
+      { label: "Commission", icon: Percent, to: "/commission" },
+      { label: "Payout", icon: ArrowUpRight, to: "/payouts" },
     ],
   },
   {

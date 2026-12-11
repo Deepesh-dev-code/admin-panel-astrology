@@ -319,7 +319,7 @@ function Users() {
                             `/users/${encodeURIComponent(user.id.slice(1))}`,
                           )
                         }
-                        className="rounded-[9px] border border-[#ded7ca] px-3 py-[7px] text-[11px] font-semibold text-[#514d46] transition-colors hover:bg-[#faf8f3]"
+                        className="rounded-[9px] border border-[#ded7ca] px-3 py-[7px] text-[12px] font-semibold text-[#514d46] transition-colors hover:bg-[#faf8f3]"
                       >
                         View <span aria-hidden="true">&gt;</span>
                       </button>
