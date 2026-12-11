@@ -1,4 +1,4 @@
-import { Route, Routes, useParams } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 
 import AdminLayout from "../layout/AdminLayout";
 
@@ -13,7 +13,7 @@ import AstrologerProfile from "../pages/Astrologers/AstrologerProfile";
 import ReviewApplication from "../pages/Astrologers/ReviewApplication";
 import AddAstrologer from "../pages/Astrologers/AddAstrologer";
 import Categories from "../pages/AstrologerCategories/Categories";
-import CategoryForm from "../pages/AstrologerCategories/CategoryForm";
+import { CategoryFormRoute } from "../pages/AstrologerCategories/CategoryForm";
 
 // Pandits
 import Pandits from "../pages/Pandits/Pandits";
@@ -40,17 +40,6 @@ import Payouts from "../pages/Payouts/Payouts";
 import Banners from "../pages/Banners/Banners";
 import Coupons from "../pages/Coupons/Coupons";
 import BirthdayWishes from "../pages/BirthdayWishes/BirthdayWishes";
-
-function CategoryFormRoute(props) {
-  const { categoryId } = useParams();
-  return (
-    <CategoryForm
-      key={categoryId || "new"}
-      {...props}
-      categoryId={categoryId}
-    />
-  );
-}
 
 function AppRoutes({
   astrologers,

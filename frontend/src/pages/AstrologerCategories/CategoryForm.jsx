@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { Upload } from "lucide-react";
 import {
   Button,
@@ -266,5 +266,16 @@ export default function CategoryForm({
         </div>
       </div>
     </main>
+  );
+}
+
+export function CategoryFormRoute(props) {
+  const { categoryId } = useParams();
+  return (
+    <CategoryForm
+      key={categoryId || "new"}
+      {...props}
+      categoryId={categoryId}
+    />
   );
 }
