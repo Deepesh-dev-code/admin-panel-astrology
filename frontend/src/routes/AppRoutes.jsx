@@ -37,6 +37,9 @@ import Wallet from "../pages/Wallet/Wallet";
 import Refunds from "../pages/Refunds/Refunds";
 import Commission from "../pages/Commission/Commission";
 import Payouts from "../pages/Payouts/Payouts";
+import Banners from "../pages/Banners/Banners";
+import Coupons from "../pages/Coupons/Coupons";
+import BirthdayWishes from "../pages/BirthdayWishes/BirthdayWishes";
 
 function CategoryFormRoute(props) {
   const { categoryId } = useParams();
@@ -160,6 +163,9 @@ function AppRoutes({
         <Route path="refunds" element={<Refunds />} />
         <Route path="commission" element={<Commission />} />
         <Route path="payouts" element={<Payouts />} />
+        <Route path="banners" element={<Banners />} />
+        <Route path="coupons" element={<Coupons />} />
+        <Route path="birthday-wishes" element={<BirthdayWishes />} />
         <Route path="*" element={<Dashboard />} />
       </Route>
     </Routes>

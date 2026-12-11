@@ -119,7 +119,7 @@ export default function Products() {
   return (
     <main className="min-h-[calc(100vh-61px)] bg-[#f8f6f2] px-[26px] pt-[24px] pb-8 max-[1100px]:px-[18px] max-[820px]:px-[17px] max-[560px]:px-3 max-[560px]:pt-4 [&_button:not(:disabled)]:cursor-pointer">
       <PageHeading
-        title="Products & Inventory Catalog"
+        title="Products & Inventory"
         description="Manage consecrated gemstones, rudraksha, yantras, puja kits, stock inventory levels, and pricing."
         actions={
           <>

@@ -69,10 +69,10 @@ const groups = [
   {
     label: "MARKETING & ENGAGEMENT",
     items: [
-      { label: "Coupons", icon: Ticket },
-      { label: "Offers", icon: Tag },
-      { label: "Birthday Wishes", icon: Cake },
-      { label: "Banners", icon: PanelsTopLeft },
+      { label: "Coupons & Offers", icon: Ticket, to: "/coupons" },
+      //{ label: "Offers", icon: Tag },
+      { label: "Birthday Wishes", icon: Cake, to: "/birthday-wishes" },
+      { label: "Banners", icon: PanelsTopLeft, to: "/banners" },
     ],
   },
   {
